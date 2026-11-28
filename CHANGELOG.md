@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.18 (2026-11-28)
+
+- Updated: The previous and next buttons of an article's gallery sit at one height; its navigation (counter and buttons) sits on the bottom of the image, also under an image with a caption, and the caption takes the whole width of the image (pull request #13).
+- Updated: A Vimeo or Dailymotion video in an article's gallery is drawn as a preview, like the YouTube player's: the video's poster, else a local copy of the service's thumbnail (video_thumbnail), else the design's video poster, with a play button and the title; the browser loads nothing from the service until the visitor follows the link (pull request #13).
+- Checked on the CJW demo in Chromium, desktop and mobile, light and dark: the buttons of the article galleries were 28 px apart before and sit at one height now; the other sliders of the design (thumb gallery, sushi bar) had them at one height already.
+
 ## 0.1.17 (2026-11-25)
 
 - Updated: The slider of the starter design follows its settings in the Design tab (thumbnails per slide, next and previous buttons, pagination, infinite loop, fade, autoplay and its time) instead of fixed slick settings; every slide image has one height (4:3, cut at the edges where needed) (pull request #11).
