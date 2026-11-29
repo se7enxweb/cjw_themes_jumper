@@ -6,7 +6,8 @@
      4 uploaded file), the options of the v2 class; an identifier without a type is YouTube;
    - YouTube: the click-to-load player (content/parts/youtube_player.tpl): nothing loads from Google until the
      visitor plays it, then from youtube-nocookie.com;
-   - Vimeo, Dailymotion: v2's iframe embed;
+   - Vimeo, Dailymotion: click to load (content/parts/video_click_player.tpl): the poster or a local thumbnail
+     with a play button; the service's player is put in on click, nothing loads from it before;
    - an uploaded file: the browser's own player (v2 used JW Player, which is not carried).
    The date is drawn as v2's Twig date filter does ('j M Y', English month names in both languages).
    part = 'content' (the whole view) or 'content_body'.
@@ -39,14 +40,10 @@
             </div>
     {/if}
 {elseif $nv_id|ne( '' )}
-    {if $nv_type|contains( 'vimeo' )}
-            <div class="video-vimeo embed-responsive embed-responsive-16by9">
-                <iframe frameborder="0" class="embed-responsive-item" src="https://player.vimeo.com/video/{$nv_id|wash}{if $nv_autoplay}?autoplay=1{/if}" title="{$node.name|wash}" width="770" height="433" allowfullscreen></iframe>
-            </div>
-    {elseif $nv_type|contains( 'dailymotion' )}
-            <div class="video-dailymotion embed-responsive embed-responsive-16by9">
-                <iframe frameborder="0" class="embed-responsive-item" src="https://www.dailymotion.com/embed/video/{$nv_id|wash}{if $nv_autoplay}?autoplay=1{/if}" title="{$node.name|wash}" width="770" height="433" allowfullscreen></iframe>
-            </div>
+    {if or( $nv_type|contains( 'vimeo' ), $nv_type|contains( 'dailymotion' ) )}
+            {include uri='design:content/parts/video_click_player.tpl'
+                     vc_service=cond( $nv_type|contains( 'vimeo' ), 'vimeo', 'dailymotion' ) vc_id=$nv_id vc_title=$node.name
+                     vc_poster=cond( and( is_set( $nv_map.poster ), $nv_map.poster.has_content ), $nv_map.poster.content['cjw_i1200'].url|ezroot( 'no' ), '' )}
     {else}
             {include uri='design:content/parts/youtube_player.tpl' yt_id=$nv_id yt_title=$nv_map.title.content}
     {/if}

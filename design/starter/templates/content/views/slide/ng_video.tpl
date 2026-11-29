@@ -1,5 +1,6 @@
 {* v2: themes/cjw_app/content/slide/ng_video.html.twig - only a Vimeo video is drawn in a slider: its poster
-   with the intro and a play icon (fancybox), or the embedded player. Other videos draw nothing, as in v2. *}
+   with the intro and a play icon (fancybox), or without a poster the click-to-load player
+   (content/parts/video_click_player.tpl; v2 embedded the player with the page). Other videos draw nothing, as in v2. *}
 {def $sv_dm = $node.data_map
      $sv_type = cond( is_set( $node.data_map.video_type ), $node.data_map.video_type.data_text|downcase, '' )
      $sv_id = cond( and( is_set( $node.data_map.video_identifier ), $node.data_map.video_identifier.has_content ), $node.data_map.video_identifier.content, '' )}
@@ -18,10 +19,7 @@
                 </a>
 {else}
                 <div class="embed-video">
-                    <a class="open-in-overlay" data-fancybox="{$view_type|wash}" href="https://vimeo.com/{$sv_id|wash}">
-                        <img src={'icons/symbol-plus.png'|ezimage} alt="+" />
-                    </a>
-                    <iframe frameborder="0" class="embed-responsive-item cjw-video-slide-frame" src="https://player.vimeo.com/video/{$sv_id|wash}?byline=false&title=false&portrait=false&loop=true"></iframe>
+                    {include uri='design:content/parts/video_click_player.tpl' vc_service='vimeo' vc_id=$sv_id vc_title=$node.name vc_poster=''}
                 </div>
 {/if}
         </div>
