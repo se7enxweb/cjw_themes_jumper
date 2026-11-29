@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.19 (2026-11-28)
+
+- Updated: Vimeo and Dailymotion videos load only when the visitor plays them, in the full view of a video, its slide view without a poster and an article's gallery (content/parts/video_click_player.tpl, javascript/exp-video-click.js). The preview is the video's poster, else a local copy of the service's thumbnail (video_thumbnail), else the design's video poster, with a play button and the title; a click or Enter puts in the service's player and moves the focus to it. Without JavaScript the preview is a link to the video. Nothing is requested from the service before that; no inline style.
+- Checked in Chromium, desktop 1440 and mobile 390, light and dark: no request to vimeo.com or dailymotion.com before a click, the preview is a labelled 16:9 button reached with Tab, Enter swaps in the player with the focus on it, and without JavaScript it links to the video.
+
 ## 0.1.18 (2026-11-28)
 
 - Updated: The previous and next buttons of an article's gallery sit at one height; its navigation (counter and buttons) sits on the bottom of the image, also under an image with a caption, and the caption takes the whole width of the image (pull request #13).
