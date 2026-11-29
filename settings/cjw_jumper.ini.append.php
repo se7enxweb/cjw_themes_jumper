@@ -157,6 +157,8 @@ Classes[]=ng_audio
 # --- end of W5 forms and W5 video and audio --------------------------------------
 
 [OpenGraph]
+# Not read by the starter design any more: xrowmetadata.ini [ShareSettings] decides now
+# (settings/xrowmetadata.ini.append.php of this package). Overrides of this section have no effect; move them to xrowmetadata.ini.
 # The Open Graph and Twitter tags of the page head (pagelayout/head/opengraph.tpl).
 # og:image is, in this order: the image of the page's metadata field (its own or
 # the class default, xrowmetadata 1.4.7 and later), the first image field below
