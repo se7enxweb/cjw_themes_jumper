@@ -65,3 +65,5 @@ See [INSTALL.md](INSTALL.md) to set it up and [CHANGELOG.md](CHANGELOG.md) for t
 ## License
 
 GNU General Public License v2.0 (or any later version). See [LICENSE](LICENSE).
+
+**Official status:** Officially Supported for Exponential 6.

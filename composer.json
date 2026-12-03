@@ -17,6 +17,7 @@
         "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "cjw_themes_jumper",
         "ezpublish-legacy-extension-name": "cjw_themes_jumper"
     }
