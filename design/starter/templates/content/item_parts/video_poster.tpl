@@ -1,6 +1,7 @@
 {* The poster of a video item (v2 macro video.poster): the poster image, else a thumbnail by the video type
    (YouTube through the server-side copy of video_thumbnail(), so no visitor request goes to Google before a
-   video is played; Vimeo and Dailymotion as v2's placeholders), else the design's video poster.
+   video is played; Vimeo and Dailymotion as v2's placeholders), else the design's video poster: also for a video
+   whose identifier has no video type selected, where v2 left the tile empty.
    Parameters: vp_node, vp_alias (default cjw_i480). *}
 {def $vpp_dm = $vp_node.data_map
      $vpp_ident = cond( and( is_set( $vpp_dm.video_identifier ), $vpp_dm.video_identifier.has_content ), $vpp_dm.video_identifier.content, '' )
@@ -13,7 +14,7 @@
         <figure>
             {if and( is_set( $vpp_dm.poster ), $vpp_dm.poster.has_content )}
                 <img src="{$vpp_dm.poster.content['cjw_i30'].url|ezroot( 'no' )}" data-src="{$vpp_dm.poster.content[first_set( $vp_alias, 'cjw_i480' )].url|ezroot( 'no' )}" alt="{$vpp_alt|wash}" class="ezimage-field" />
-            {elseif $vpp_ident|ne( '' )}
+            {elseif and( $vpp_ident|ne( '' ), or( $vpp_type|contains( 'vimeo' ), $vpp_type|contains( 'dailymotion' ), $vpp_type|contains( 'youtube' ) ) )}
                 {if $vpp_type|contains( 'vimeo' )}
                     <img src="" class="vimeo-poster" data-id="{$vpp_ident|wash}" data-thumbname="thumbnail_large" alt="{$vpp_alt|wash}" />
                 {elseif $vpp_type|contains( 'dailymotion' )}
@@ -21,6 +22,8 @@
                 {elseif $vpp_type|contains( 'youtube' )}
                     <img data-src="{video_thumbnail( 'youtube', $vpp_ident )|ezroot( 'no' )}" alt="{$vpp_alt|wash}" />
                 {/if}
+            {else}
+                <img data-src="{'images/video_poster.png'|ezdesign( 'no' )}" alt="{$vpp_alt|wash}" />
             {/if}
         </figure>
     </a>
