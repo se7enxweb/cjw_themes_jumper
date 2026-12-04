@@ -10,7 +10,7 @@ class cjw_themes_jumperInfo
     {
         return array(
             'Name'      => 'CJW Themes Jumper',
-            'Version'   => "0.1.21",
+            'Version'   => "0.1.22",
             'Official status'   => "Supported",
             'Author'    => '7x',
             'Copyright' => "2007 - 2026 CJW Network, JAC Systeme GmbH and 7x",

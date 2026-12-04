@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.22 (2026-12-04)
+
+- Updated: The breadcrumb has some room after its separators (pull request #15).
+- Updated: A video without a poster and without a video type shows the design's video poster instead of an empty tile, in an item view and in a gallery (pull request #16).
+- Updated: The sushi bar's previous and next buttons sit inside the row again, at the middle of the images, and show only while the pointer is over it; upright phones and tablets show none (pull request #17).
+
 ## 0.1.19 (2026-11-28)
 
 - Updated: Vimeo and Dailymotion videos load only when the visitor plays them, in the full view of a video, its slide view without a poster and an article's gallery (content/parts/video_click_player.tpl, javascript/exp-video-click.js). The preview is the video's poster, else a local copy of the service's thumbnail (video_thumbnail), else the design's video poster, with a play button and the title; a click or Enter puts in the service's player and moves the focus to it. Without JavaScript the preview is a link to the video. Nothing is requested from the service before that; no inline style.
