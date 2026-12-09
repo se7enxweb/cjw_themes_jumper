@@ -289,5 +289,89 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
    the image (cjw_jumper_page.js) */
 .related-multimedia.swiper-container .image-wrapper figcaption { max-width: none; }
 
+/* The fixed grid galleries of JAC (gallery block, view types grid_gallery_fixed_height and grid_gallery_fixed_width;
+   JAC: sass/blocks/gallery/_gallery.scss), compiled by hand. JAC scopes them to the block wrapper class
+   .item-view-<item view type>; here they hang on the gallery itself, so a block with another item view looks the
+   same. cjw_gallery_fixed.js lays the items out and reads the variables below. */
+.gallery-fixed-height,
+.gallery-fixed-width {
+  --gallery-gap: 0.25rem;
+  --gallery-breakpoint-xs: 480;
+  --gallery-breakpoint-md: 768;
+  --gallery-breakpoint-xl: 1200;
+  --gallery-cols-xs: 1;
+  --gallery-cols-md: 2;
+  --gallery-cols-xl: 3;
+  margin-bottom: 1rem;
+}
+.gallery-fixed-height {
+  --gallery-item-height: 300px;
+  --gallery-item-height-xs: auto;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0;
+  align-items: stretch;
+}
+.gallery-fixed-height__item {
+  height: var(--gallery-item-height);
+  box-sizing: border-box;
+  min-width: 0;
+  margin-right: var(--gallery-gap);
+  margin-bottom: var(--gallery-gap);
+}
+.gallery-fixed-height__image-view,
+.gallery-fixed-height__link,
+.gallery-fixed-width__image-view,
+.gallery-fixed-width__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+.gallery-fixed-height__item img.ezimage-field {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 480px) {
+  .gallery-fixed-height__item {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    height: var(--gallery-item-height-xs);
+  }
+}
+.gallery-fixed-width {
+  display: flex;
+  gap: var(--gallery-gap);
+  width: 100%;
+  align-items: flex-start;
+}
+.gallery-fixed-width__column {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--gallery-gap);
+}
+.gallery-fixed-width__item {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.gallery-fixed-width__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* The breadcrumb: some room after the separator (>), a little less than before it (.4rem, the item's own padding) */
 .breadcrumb-wrapper ul .breadcrumb-item + .breadcrumb-item:before { padding-right: .3rem; }
