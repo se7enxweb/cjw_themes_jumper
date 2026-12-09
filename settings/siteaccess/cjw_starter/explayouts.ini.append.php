@@ -128,6 +128,15 @@ ViewTypeHiddenParameters[sushi_bar]=enable_lightbox
 # whose valid_parameters left both out for them); the slider shows Thumbnails per row/slide side by side (slider.tpl)
 ViewTypeHiddenParameters[slider]=enable_lightbox
 ViewTypeHiddenParameters[thumb_gallery]=number_of_thumbnails,enable_lightbox
+# JAC: the CJW fixed grid galleries, laid out by javascript/cjw_gallery_fixed.js
+ViewTypes[]=grid_gallery_fixed_height
+ViewTypes[]=grid_gallery_fixed_width
+ViewTypeNames[grid_gallery_fixed_height]=Grid gallery (fixed height)
+ViewTypeNames[grid_gallery_fixed_width]=Grid gallery (fixed width)
+ItemViewTypes[gallery_grid_fixed_height]=Gallery grid (fixed height)
+ItemViewTypes[gallery_grid_fixed_width]=Gallery grid (fixed width)
+ViewTypeItemViewTypes[grid_gallery_fixed_height]=gallery_grid_fixed_height
+ViewTypeItemViewTypes[grid_gallery_fixed_width]=gallery_grid_fixed_width
 
 # The gallery variants as blocks of their own (toolbox): drawn by the starter's gallery templates
 # (design/starter/templates/explayouts/block/slider.tpl, grid_gallery.tpl, thumb_gallery.tpl), with the same
