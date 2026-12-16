@@ -10,9 +10,11 @@
 
 [BlockDefinition_two_columns]
 ViewTypes[]=two_columns_50_50
+ViewTypeNames[two_columns_50_50]=50:50
 
 [BlockDefinition_three_columns]
 ViewTypes[]=three_columns_33_33_33
+ViewTypeNames[three_columns_33_33_33]=33:33:33
 
 [BlockDefinition_title]
 # v2 view types: title, centered, section, section_centered and the CJW boat titles
@@ -22,6 +24,12 @@ ViewTypes[]=section
 ViewTypes[]=section_centered
 ViewTypes[]=boat_blue
 ViewTypes[]=boat_brown
+ViewTypeNames[title]=Title
+ViewTypeNames[title_centered]=Title centered
+ViewTypeNames[section]=Title (section)
+ViewTypeNames[section_centered]=Title (section centered)
+ViewTypeNames[boat_blue]=Schiff in Blau
+ViewTypeNames[boat_brown]=Schiff in Braun
 
 # Item view types (ItemViewTypes[<item view type>]=<label>, explayouts 1.4.51 or later; an older explayouts
 # ignores them): every item view the starter design draws, content/views/<item view type>.tpl or
@@ -97,6 +105,9 @@ ViewTypes[]=grid_gallery
 ViewTypes[]=slider
 ViewTypes[]=thumb_gallery
 ViewTypeNames[carousel]=Carousel
+ViewTypeNames[grid_gallery]=Grid gallery
+ViewTypeNames[slider]=Slider
+ViewTypeNames[thumb_gallery]=Thumb gallery
 # carousel draws images only (content/views/carousel/image.tpl), the other three every class
 ItemViewTypes[carousel]=Carousel
 ItemViewTypes[gallery_grid]=Gallery grid
@@ -247,6 +258,8 @@ AvailableBlocks[]=ezcontent_field
 # the CJW spacer: a line, or an image
 ViewTypes[]=line
 ViewTypes[]=image
+ViewTypeNames[line]=Linie
+ViewTypeNames[image]=Bild
 
 [BlockDefinition_button]
 ViewTypes[]=button_custom
@@ -262,6 +275,7 @@ ViewTypeNames[button_blue]=Button Blau
 ViewTypeNames[button_green]=Button Grün
 # explayouts' default: the starter draws it as button_custom, the Netgen site had none
 HiddenViewTypes[]=default
+ViewTypeNames[button_custom]=Button (custom)
 
 # v2's ezcontent_field block: one field of the current content (the home page
 # shows its teaser_intro this way)
