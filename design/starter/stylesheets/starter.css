@@ -291,3 +291,5 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
 
 /* The breadcrumb: some room after the separator (>), a little less than before it (.4rem, the item's own padding) */
 .breadcrumb-wrapper ul .breadcrumb-item + .breadcrumb-item:before { padding-right: .3rem; }
+
+.thumb-swiper .gallery-thumbs .swiper-slide .view-type { aspect-ratio: 4 / 3; }
