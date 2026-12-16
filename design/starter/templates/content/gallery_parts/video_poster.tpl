@@ -15,7 +15,7 @@
 {set-block variable=$gp_vtype}{include uri='design:content/parts/video_type_v2.tpl' vt_dm=$gp_dm}{/set-block}
 {set $gp_vtype = $gp_vtype|trim}
 {if $gp_vtype|contains( 'youtube' )}
-            <img {if $gp_lazy}class="swiper-lazy" data-{/if}src="{video_thumbnail( 'youtube', $gp_vid )|wash}" {if $gp_alt|ne( '' )}alt="{$gp_alt|wash}"{/if} />
+            <img {if $gp_lazy}class="swiper-lazy" data-{/if}src="{video_thumbnail( 'youtube', $gp_vid )|ezroot( 'no' )}" {if $gp_alt|ne( '' )}alt="{$gp_alt|wash}"{/if} />
 {elseif $gp_vtype|contains( 'vimeo' )}
             <img src="" class="vimeo-poster" data-id="{$gp_vid|wash}" data-thumbname="thumbnail_large" {if $gp_alt|ne( '' )}alt="{$gp_alt|wash}"{/if} />
 {elseif $gp_vtype|contains( 'dailymotion' )}
