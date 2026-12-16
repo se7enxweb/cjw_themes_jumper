@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.23 (2026-12-15)
+
+- Updated: The YouTube preview of a video in a gallery of the design starter loads in an installation below a subdirectory; its URL stays HTML-escaped (pull request #18).
+- Added: Names for the view types of the starter design in the layout editor (pull request #19).
+- Updated: The thumbnails of a thumb gallery of the design starter have one height (4:3) (pull request #20).
+- Updated: A Vimeo video in a slider of the design starter opens in the slider's fancyBox like its images, with its poster, else the service's thumbnail, else the design's video poster (pull request #21).
+- Added: The fixed grid galleries in the starter design (gallery view types grid_gallery_fixed_height and grid_gallery_fixed_width, laid out by javascript/cjw_gallery_fixed.js), opening their images in fancyBox when the block's lightbox is on (pull request #22).
+
 ## 0.1.22 (2026-12-04)
 
 - Updated: The breadcrumb has some room after its separators (pull request #15).
