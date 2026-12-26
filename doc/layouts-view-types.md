@@ -159,7 +159,14 @@ Set it in the siteaccess's own settings only: the extension's `settings/cjw_jump
 
 ## Scripts
 
-`design/starter/javascript/app.js` is v2's build, written by a script from `doc/source/app.js` with three changes
-named in its header: it runs on the page's jQuery 4 (ezjscore) instead of its own jQuery 3.7.1, Bootstrap 4 accepts
-jQuery 4, and the second slick call leaves the carousel alone. The page loads jQuery Migrate 4.0.2 right after jQuery
-(`pagelayout/head/script.tpl`), as the slick and fancyBox plugins in app.js need functions jQuery 4 removed.
+`design/starter/stylesheets/app.css` and `design/starter/javascript/app.js` are built from `assets/starter/` with
+Webpack Encore (`npm ci && npm run build`, see the README): Bootstrap 5.3 set back to v2's Bootstrap 4 look
+(`scss/_variables.scss`, `_grid.scss`, `_bs4-compat.scss`), the theme rules of v2 (`scss/theme/`), and the page
+script without jQuery (`js/page.js`). The slick sliders and fancyBox still run on the page's jQuery 4 (ezjscore); the
+page loads jQuery Migrate 4.0.2 right after jQuery (`pagelayout/head/script.tpl`) for them. `doc/source/` keeps v2's
+compiled files for reference.
+
+Templates and content written for Bootstrap 4 keep working: `data-toggle`, `data-target`, `data-parent` and
+`data-dismiss` are translated to Bootstrap 5's `data-bs-*` on the click (`js/bootstrap.js`; `data-toggle="offcanvas"`
+stays the starter's own menu), and the Bootstrap 4 classes the templates use (`form-group`, `embed-responsive`,
+`no-gutters`, `close`, `ml-*`/`mr-*`, `float-left/right`, `text-left/right` ...) are in the compatibility layer.

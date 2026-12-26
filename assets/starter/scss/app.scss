@@ -1,0 +1,16 @@
+// The stylesheet of the starter design, built into design/starter/stylesheets/app.css by `npm run build`.
+// The order follows v2's stylesheet, where it is part of the look: the libraries v2 loaded before Bootstrap, then
+// Bootstrap 5 (set back to v2's Bootstrap 4 look) and the Bootstrap 4 compatibility layer, the theme, and the slider
+// library with the theme rules that came after it.
+@import "vendor";
+@import "~@fancyapps/fancybox/dist/jquery.fancybox";
+@import "~swiper/dist/css/swiper";
+@import "bootstrap";
+@import "bs4-compat";
+@import "theme/v2";
+
+$slick-font-path: "../fonts/slick/";
+$slick-loader-path: "../images/build/slick/";
+@import "~slick-carousel/slick/slick";
+@import "~slick-carousel/slick/slick-theme";
+@import "theme/v2-sliders";

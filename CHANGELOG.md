@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added: The starter design's app.css and app.js are built from SCSS and ES module sources in assets/starter/ with Webpack Encore (npm ci && npm run build) instead of being a patched build of the v2 site; the built files stay committed. Bootstrap 5.3 replaces Bootstrap 4, set back to v2's Bootstrap 4 look by a variables file, the Bootstrap 4 grid and a small compatibility layer for the Bootstrap 4 classes and data attributes of the templates (issue #23, step 1).
+- Updated: The page script of app.js (offcanvas menu, lazy images, video posters, article gallery) runs without jQuery; jQuery UI (datepicker), Magnific Popup, the Leaflet marker cluster and v2's unused basket and filter scripts are no longer built in.
+
 ## 0.1.23 (2026-12-15)
 
 - Updated: The YouTube preview of a video in a gallery of the design starter loads in an installation below a subdirectory; its URL stays HTML-escaped (pull request #18).

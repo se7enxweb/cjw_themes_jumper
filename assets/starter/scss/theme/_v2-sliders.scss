@@ -1,0 +1,152 @@
+// The theme rules of the v2 starter site that came after the slider library in its stylesheet: the sliders of the
+// header and the galleries, the carousel and a few last rules. Built after the slider library, as in v2.
+
+
+.slick-slider {
+    border-bottom: 1px solid #b4bec7;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+}
+
+.slick-slider .slick-list {
+    margin: 0 -.5rem;
+}
+
+.slick-slider .slick-next,
+.slick-slider .slick-prev {
+    background-color: rgba(0,0,0,.5);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    height: 4rem;
+    top: 45%;
+    width: 1.5rem;
+    z-index: 10;
+}
+
+.slick-slider .slick-next:before,
+.slick-slider .slick-prev:before {
+    content: " ";
+}
+
+.slick-slider .slick-prev {
+    background-image: url(../images/grafiken/icon-arrow_left_white.png);
+    left: 0;
+}
+
+.slick-slider .slick-prev.slick-disabled {
+    background-image: url(../images/grafiken/icon-arrow_left_trans.png);
+    background-size: 18px 26px;
+}
+
+.slick-slider .slick-next {
+    background-image: url(../images/grafiken/icon-arrow_right_white.png);
+    right: 0;
+}
+
+.slick-slider .slick-next.slick-disabled {
+    background-image: url(../images/grafiken/icon-arrow_right_trans.png);
+    background-size: 18px 26px;
+}
+
+.slick-slider .slick-slide {
+    margin: 0 .5rem;
+}
+
+.slick-slider .slick-slide .ezxmltext-field p {
+    color: #062845;
+    margin: .5rem 0 0;
+}
+
+.carousel {
+    border: 0;
+    padding-bottom: 0;
+}
+
+.carousel .slick-next,
+.carousel .slick-prev {
+    background-color: inherit;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    height: 5.25rem;
+    top: 50%;
+    width: 4.188rem;
+    z-index: 10;
+}
+
+.carousel .slick-prev {
+    background-image: url(../images/grafiken/icon-arrow_left_57x74.png);
+    left: 10%;
+}
+
+@media (max-width: 1199.98px) {
+    .carousel .slick-prev {
+        left: 6%;
+    }
+}
+
+.carousel .slick-next {
+    background-image: url(../images/grafiken/icon-arrow_right_57x74.png);
+    right: 10%;
+}
+
+@media (max-width: 1199.98px) {
+    .carousel .slick-next {
+        right: 6%;
+    }
+}
+
+.carousel .slick-list {
+    margin: 0;
+}
+
+.carousel .slick-list .slick-slide {
+    margin: 0;
+    opacity: .7;
+    padding: 0 .25rem;
+}
+
+@media (max-width: 575.98px) {
+    .carousel .slick-list .slick-slide {
+        padding: 0;
+    }
+}
+
+.carousel .slick-list .slick-slide img {
+    width: 100%;
+}
+
+.carousel .slick-list .slick-slide.slick-center,
+.carousel .slick-list .slick-slide.slick-center .slick-slide {
+    opacity: 1;
+}
+
+.fancybox-slide--iframe .fancybox-content {
+    max-height: 90%;
+    max-width: 90%;
+}
+
+.leaflet-popup-content {
+    font-size: 1rem;
+}
+
+.leaflet-popup-content h1 {
+    font-size: 1.125rem;
+    margin: 0;
+}
+
+.leaflet-popup-content a {
+    color: #c84e0b;
+}
+
+.leaflet-popup-content p {
+    margin: .5rem 0;
+}
+
+.map-overlay {
+    height: 100vh;
+}
+
+.map-overlay .map-content {
+    height: 100%;
+    width: 100%;
+}

@@ -40,6 +40,7 @@ with `[SiteAccessSettings] ExtensionSettingsSiteAccess=cjw_starter`.
 design/starter/templates/              templates of the design
 design/starter/override/templates/     override templates
 design/starter/stylesheets/, javascript/, images/, fonts/
+assets/starter/                        sources of app.css and app.js (SCSS, ES modules; npm run build)
 design/standard/templates/             the custom XML tags for every other design
 classes/                               image converter, paged blocks, tile proxy, form honeypot
 modules/osm_proxy/, modules/cjw_paging/
@@ -50,10 +51,36 @@ translations/ger-DE/                   German design strings
 doc/                                   notes on the design
 ```
 
+## Building app.css and app.js
+
+The design's stylesheet `design/starter/stylesheets/app.css` and script `design/starter/javascript/app.js` are built
+from the sources in `assets/starter/` (SCSS and ES modules) with Webpack Encore. The built files are committed, so an
+installation needs no Node. After a change to the sources, build with Node 22 LTS:
+
+```
+npm ci && npm run build
+```
+
+`npm run build` writes both files into the design; a fresh build from a clean checkout reproduces the committed files
+byte for byte. `assets/starter/scss/_variables.scss` sets Bootstrap 5 back to the Bootstrap 4 look the design was
+built on, `_grid.scss` and `_bs4-compat.scss` keep the Bootstrap 4 grid and the Bootstrap 4 classes of the templates,
+and `scss/theme/` holds the theme rules of the v2 starter site.
+
+## Third-party libraries
+
+Built into `app.css` and `app.js` (versions in `package-lock.json`):
+
+- Bootstrap 5.3 (MIT), with Popper 2 (MIT)
+- Swiper (MIT)
+- slick 1.8 (MIT) and fancyBox 3.5 (GPL v3 for open source projects), until they are replaced
+- Leaflet 1.9 (BSD 2-Clause)
+- Font Awesome Free 5.15 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT)
+
 ## Requirements
 
 - Exponential 6 (the legacy kernel with the `standard` design), PHP 8.0 or later.
-- `explayouts` (Exponential Layouts) and `ezjscore` (jQuery 4 and jQuery Migrate 4.0.2) for the pages and blocks;
+- `explayouts` (Exponential Layouts) and `ezjscore` (jQuery 4 and jQuery Migrate 4.0.2, for the slick sliders and
+  fancyBox) for the pages and blocks;
   explayouts 1.4.53 or later (its slider settings operator for the gallery slider);
   explayouts 1.4.51 or later (`explayouts_ui_api` 1.3.37, `explayouts_ui` 1.3.34) for the item view types of the
   starter settings. An older explayouts draws the same pages but offers only the item views of its block handlers.
