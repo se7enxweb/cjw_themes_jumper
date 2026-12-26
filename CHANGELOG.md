@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.24 (2026-12-26)
 
 - Added: The starter design's app.css and app.js are built from SCSS and ES module sources in assets/starter/ with Webpack Encore (npm ci && npm run build) instead of being a patched build of the v2 site; the built files stay committed. Bootstrap 5.3 replaces Bootstrap 4, set back to v2's Bootstrap 4 look by a variables file, the Bootstrap 4 grid and a small compatibility layer for the Bootstrap 4 classes and data attributes of the templates (issue #23, step 1).
 - Updated: The header images and the gallery views "Slider" and "Carousel" of the starter design are Swiper sliders instead of slick sliders, looking and behaving as before: the slider settings of the Design tab still come from explayouts_slider_settings and are translated by app.js, the carousel shows one image in the middle and a part of its neighbors, and fancyBox opens its images without the copies of an endless carousel. slick is no longer built in (issue #23, step 2).
