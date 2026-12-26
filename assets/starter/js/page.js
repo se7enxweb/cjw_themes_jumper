@@ -1,6 +1,7 @@
 /*
  * The page script of v2's app.js, without jQuery: the offcanvas menu, lazy images, the posters of Vimeo and
- * Dailymotion videos, the gallery of an article (Swiper) and the sign-in form's return hash.
+ * Dailymotion videos, the gallery of an article (Swiper), the header's background image and the sign-in form's
+ * return hash.
  */
 function ready(callback) {
     if (document.readyState === 'loading') {
@@ -142,7 +143,17 @@ document.addEventListener('load', (event) => {
     }
 }, true);
 
+// The header's background image (pagelayout/header.tpl, data-background-image), which the template does not set
+// in a style attribute.
+function setBackgroundImages() {
+    document.querySelectorAll('[data-background-image]').forEach((element) => {
+        element.style.backgroundImage = 'url(' + JSON.stringify(element.getAttribute('data-background-image')) + ')';
+    });
+}
+
 ready(() => {
+    setBackgroundImages();
+
     const form = document.querySelector('form[name="loginform"]');
     if (form) {
         form.setAttribute('action', form.getAttribute('action') + window.location.hash);

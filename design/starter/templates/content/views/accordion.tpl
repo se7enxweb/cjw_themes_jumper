@@ -7,11 +7,11 @@
      $ac_id = concat( 'collapse-', first_set( $block.id, 0 ), '-', $node.node_id )}
 <article class="view-type view-type-{$ac_vt|wash} {$ac_cls} vl10">
     <h3 class="title" id="heading-{$ac_id|wash}">
-        <a class="collapsed" role="button" href="#{$ac_id|wash}" data-toggle="collapse" aria-expanded="false" aria-controls="{$ac_id|wash}">
+        <a class="collapsed" role="button" href="#{$ac_id|wash}" data-bs-toggle="collapse" aria-expanded="false" aria-controls="{$ac_id|wash}">
             {include uri='design:content/item_parts/title.tpl' it_node=$node it_fields=array( 'title', 'teaser_title', 'short_title', 'name' )}
         </a>
     </h3>
-    <div id="{$ac_id|wash}" class="collapse" aria-labelledby="heading-{$ac_id|wash}"{if is_set( $block.id )} data-parent="#accordion-{$block.id|wash}"{/if}>
+    <div id="{$ac_id|wash}" class="collapse" aria-labelledby="heading-{$ac_id|wash}"{if is_set( $block.id )} data-bs-parent="#accordion-{$block.id|wash}"{/if}>
         <div class="accordion-body">
             {include uri='design:content/item_parts/intro.tpl' in_node=$node}
             <a class="read-more" href={$node.url_alias|ezurl}>{'Read more'|i18n( 'design/starter/content' )}</a>

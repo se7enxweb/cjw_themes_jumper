@@ -1,7 +1,7 @@
 /*
- * Bootstrap 5: the components the starter uses. Their data API (data-bs-toggle ...) starts by itself; templates and
- * content still written for Bootstrap 4 (data-toggle, data-target, data-parent, data-dismiss) are translated on the
- * click, before Bootstrap sees it. data-toggle="offcanvas" is the starter's own menu (page.js), not Bootstrap's.
+ * Bootstrap 5: the components the starter uses. Their data API (data-bs-toggle ...) starts by itself; the templates
+ * use it. Content still written for Bootstrap 4 (data-toggle, data-target, data-parent, data-dismiss in rich text or
+ * HTML blocks) is translated on the click, before Bootstrap sees it. data-toggle="offcanvas" is the starter's own menu (page.js), not Bootstrap's.
  */
 import 'bootstrap/js/dist/alert';
 import 'bootstrap/js/dist/button';

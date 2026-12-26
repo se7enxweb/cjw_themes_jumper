@@ -1,7 +1,7 @@
 {* The form of a feedback form object (cjw_feedback_form, ng_feedback_form), sent to the information collector
    (content/action, ActionCollectInformation). v2: Symfony's form_start/form_rest/form_end with the form theme.
    Every attribute marked as information collector becomes a field (content/form/field.tpl), in class order.
-   - style 'cjw': the fields one after another, the button in its own form-group (v2 cjw_feedback_form)
+   - style 'cjw': the fields one after another, the button in its own group (mb-3, Bootstrap 4's form-group) (v2 cjw_feedback_form)
    - style 'ng':  the fields and the button inside a fieldset (v2 ng_feedback_form)
    Spam protection (plan D-F4 A): the form token of ezformtoken, added to every POST form by its output
    filter, and a honeypot field (a website address no person sees or fills in); a submission that fills it
@@ -28,7 +28,7 @@
                     </fieldset>
 {else}
                         {foreach $fm_object.contentobject_attributes as $fm_attr}{if $fm_attr.contentclass_attribute.is_information_collector}{include uri='design:content/form/field.tpl' ff_attr=$fm_attr ff_form=$fm_name ff_control=$fm_control ff_errors=$fm_errors ff_collected=$fm_collected}{/if}{/foreach}
-                        <div class="form-group">
+                        <div class="mb-3">
                             <button type="submit" name="ActionCollectInformation" value="1" class="btn btn-primary">{'Send form'|i18n( 'design/starter/form' )}</button>
                         </div>
 {/if}

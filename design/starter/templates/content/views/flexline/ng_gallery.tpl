@@ -24,7 +24,7 @@
         </div>
 
         {if $fg_items|count|gt( 0 )}
-            <div class="row no-gutters gallery-items">
+            <div class="row g-0 gallery-items">
             {foreach $fg_items as $fg_item}
                 <div class="col-sm-6 col-md-6 col-lg-{div( 12, $fg_cols )|floor} {$fg_item.class_identifier|explode( '_' )|implode( '-' )}">
                     {if and( is_set( $fg_item.data_map.image ), $fg_item.data_map.image.has_content )}<a href="{$fg_item.data_map.image.content.original.url|ezroot( 'no' )}" data-gallery><img src="{$fg_item.data_map.image.content.original.url|ezroot( 'no' )}" alt="{$fg_item.data_map.image.content.alternative_text|wash}" class="ezimage-field" /></a>{/if}

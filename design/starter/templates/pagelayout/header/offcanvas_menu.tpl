@@ -40,7 +40,7 @@
     </div>
 
 {foreach $oc_lists as $oc_name => $oc_items}
-                <ul class="navbar-nav mr-auto cjw-nav-offcanvas-{$oc_name}">
+                <ul class="navbar-nav me-auto cjw-nav-offcanvas-{$oc_name}">
 {foreach $oc_items as $oc_item}
     <li class="nav-item">
                 <a class="nav-link"

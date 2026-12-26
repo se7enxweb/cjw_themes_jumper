@@ -10,8 +10,9 @@
 {def $lm_loc = $lm_node.data_map.location.content
      $lm_id = concat( 'leaflet_map', $lm_node.node_id )
      $lm_title = cond( is_set( $lm_node.data_map.title ), $lm_node.data_map.title.content, $lm_node.name )}
+    <div class="ratio ratio-16x9">
     <div id="{$lm_id}"
-         class="leaflet-map map-content embed-responsive embed-responsive-16by9"
+         class="leaflet-map map-content"
          data-cjw-leaflet="1"
          data-map-id="{$lm_node.node_id}"
          data-address="{$lm_loc.address|wash}"
@@ -23,7 +24,7 @@
          data-icon-url="{'images/grafiken/kartensymbol-allgemein.png'|ezdesign( 'no' )|wash}"
          data-tile-url="{ezini( 'Leaflet', 'TileLayer', 'cjw_jumper.ini' )|ezurl( 'no' )|wash}"
          data-popup="{concat( '<h1>', $lm_title|wash, '</h1><p>', $lm_loc.address|wash, '</p>' )|wash}">
-
+    </div>
     </div>
 {undef $lm_loc $lm_id $lm_title}
 {/if}

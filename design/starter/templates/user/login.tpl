@@ -17,16 +17,16 @@
 
             <form name="loginform" action={'/user/login'|ezurl} method="post" role="form">
                     <fieldset>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label for="username">{'Username or e-mail'|i18n( 'design/starter/user' )}:</label>
                             <input type="text" id="username" class="form-control" name="Login" value="{$User:login|wash}" required="required" autofocus="autofocus" autocomplete="on" placeholder="{'Enter your username or e-mail'|i18n( 'design/starter/user' )}" />
                         </div>
-                        <div class="form-group{if $User:warning.bad_login} has-error{/if}">
+                        <div class="mb-3{if $User:warning.bad_login} has-error{/if}">
                             <label for="password">{'Password'|i18n( 'design/starter/user' )}:</label>
                             <input type="password" id="password" class="form-control" name="Password" required="required" placeholder="{'Enter your password'|i18n( 'design/starter/user' )}" />
                         </div>
                         {if and( ezini_hasvariable( 'Session', 'RememberMeTimeout' ), ezini( 'Session', 'RememberMeTimeout' ) )}
-                        <div class="form-group form-check">
+                        <div class="mb-3 form-check">
                             <input type="checkbox" class="form-check-input" name="Cookie" id="remember" checked="checked" />
                             <label class="form-check-label" for="remember">{'Remember me'|i18n( 'design/starter/user' )}</label>
                         </div>
@@ -40,7 +40,7 @@
                         {/if}
 
                         <button name="LoginButton" type="submit" class="btn btn-primary">{'Log in'|i18n( 'design/starter/user' )}</button>
-                        <div class="float-right"><a href={'/user/forgotpassword'|ezurl}>{'Forgot password?'|i18n( 'design/starter/user' )}</a></div>
+                        <div class="float-end"><a href={'/user/forgotpassword'|ezurl}>{'Forgot password?'|i18n( 'design/starter/user' )}</a></div>
                     </fieldset>
             </form>
 

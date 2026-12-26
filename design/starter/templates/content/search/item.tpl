@@ -24,7 +24,7 @@
 
 <article class="view-type view-type-search {$node.class_identifier|explode( '_' )|implode( '-' )} vl7">
     <div class="row">
-        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-9">
+        <div class="col-12 col-lg-9">
             <div class="article-content">
                 {if $si_image}
             <figure class="image">
@@ -57,7 +57,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+        <div class="col-12 col-lg-3">
             <div class="additional-info">
                 <div class="type">
                     <label>

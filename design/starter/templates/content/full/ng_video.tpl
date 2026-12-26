@@ -33,8 +33,8 @@
         <div class="full-video-player">
 {if $nv_type|contains( 'upload' )}
     {if and( is_set( $nv_map.video_file ), $nv_map.video_file.has_content )}
-            <div class="embed-responsive embed-responsive-16by9">
-                <video class="embed-responsive-item" controls preload="metadata" width="770" height="433"{if $nv_autoplay} autoplay{/if}{if and( is_set( $nv_map.poster ), $nv_map.poster.has_content )} poster="{$nv_map.poster.content['cjw_i1200'].url|ezroot( 'no' )}"{/if}>
+            <div class="ratio ratio-16x9">
+                <video controls preload="metadata" width="770" height="433"{if $nv_autoplay} autoplay{/if}{if and( is_set( $nv_map.poster ), $nv_map.poster.has_content )} poster="{$nv_map.poster.content['cjw_i1200'].url|ezroot( 'no' )}"{/if}>
                     <source src={concat( 'content/download/', $node.contentobject_id, '/', $nv_map.video_file.id )|ezurl} type="{$nv_map.video_file.content.mime_type|wash}" />
                 </video>
             </div>

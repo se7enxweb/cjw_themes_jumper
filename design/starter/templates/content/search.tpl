@@ -60,7 +60,7 @@
             <div class="container">
                 {if $s_text|ne( '' )}
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-12">
                             {if $s_count|gt( 0 )}
                                 {include uri='design:parts/pager.tpl' pg_count=$s_pages pg_current=$s_page pg_url=$s_page_url}
 
