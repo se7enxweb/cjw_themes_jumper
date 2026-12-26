@@ -28,8 +28,8 @@
                     </div>
 
                     <a class="arrow collapsed"
-                       data-toggle="collapse"
-    data-target="#offer-body-{$node.contentobject_id}"></a>
+                       data-bs-toggle="collapse"
+                       data-bs-target="#offer-body-{$node.contentobject_id}"></a>
         {/if}
     </section>
 </article>

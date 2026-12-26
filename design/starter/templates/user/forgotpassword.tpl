@@ -33,7 +33,7 @@
         {/if}
 
         <fieldset>
-            <div class="form-group">
+            <div class="mb-3">
                 <div><label for="form_email" class="required">{'E-mail'|i18n( 'design/starter/user' )}</label><input type="email" id="form_email" name="UserEmail" required="required" class="form-control" /></div>
             </div>
 

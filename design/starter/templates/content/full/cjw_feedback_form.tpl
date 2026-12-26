@@ -37,7 +37,7 @@
 {if $cf_body}
                 </div>
 
-                <div class="full-form-response text-left">
+                <div class="full-form-response text-start">
     {if $cf_success}
                     <div class="message-feedback">
                         {if and( is_set( $cf_map.success_text ), $cf_map.success_text.has_content )}

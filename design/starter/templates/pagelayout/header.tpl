@@ -1,6 +1,6 @@
 {* The site header (v2: themes/cjw_app/page_header.html.twig): the base navigation, the header image (a slider
    when the page has several header images, else one background image found on the way up to the root, else
-   the design's fallback image), the speech bubble of a single header image's shortcut, the offcanvas menu and
+   the design's fallback image, in data-background-image, set by app.js), the speech bubble of a single header image's shortcut, the offcanvas menu and
    the colour row with the logo. *}
 {def $hd_classes = ezini( 'Header', 'HeadImageClasses', 'cjw_jumper.ini' )
      $hd_banners = array()
@@ -41,7 +41,7 @@
             </div>
     <div class="container-fluid">
         <div class="background-container{if $pl_large_header} large{/if}"
-             {if $hd_banners|count|lt( 2 )}style="background-image: url({$hd_image})"{/if}>
+             {if $hd_banners|count|lt( 2 )}data-background-image="{$hd_image|wash}"{/if}>
 
 {if $hd_shortcut}
 {include uri='design:pagelayout/header/speechbubble.tpl' shortcut=$hd_shortcut}
@@ -60,7 +60,7 @@
     {if $hd_bubble|count}{include uri='design:pagelayout/header/speechbubble.tpl' shortcut=$hd_bubble[0]}{/if}
     {undef $hd_bubble}
     {if $hd_banner.data_map.image.has_content}
-                                                            <img class="img-responsive img-fluid"
+                                                            <img class="img-fluid"
                                      src={$hd_banner.data_map.image.content.original.url|ezroot} alt=""/>
     {/if}
     {if and( is_set( $hd_banner.data_map.header_text ), $hd_banner.data_map.header_text.has_content )}
