@@ -21,8 +21,6 @@ Encore
     .configureBabelPresetEnv((config) => {
         config.useBuiltIns = false;
     })
-    // the page's jQuery (ezjscore) for the jQuery plugins still in use
-    .addExternals({ jquery: 'jQuery' })
     .configureTerserPlugin((options) => {
         options.extractComments = false;
     });

@@ -1950,6 +1950,12 @@ input[type=submit].btn-text {
     width: 100%;
 }
 
+// the text part of a chess teaser; it grows to full-size while the pointer is over the teaser (cjw_jumper_page.js)
+.view-type-teaser_bg_matrix.chess .bottom,
+.view-type-teaser_bg_white.chess .bottom {
+    height: 10rem;
+}
+
 .view-type-teaser_bg_matrix .bottom.full-size,
 .view-type-teaser_bg_white .bottom.full-size {
     height: 11.875rem !important;
