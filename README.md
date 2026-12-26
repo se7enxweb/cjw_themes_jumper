@@ -72,14 +72,14 @@ Built into `app.css` and `app.js` (versions in `package-lock.json`):
 
 - Bootstrap 5.3 (MIT), with Popper 2 (MIT)
 - Swiper 4.5 (MIT), the sliders and the sushi bar
-- fancyBox 3.5 (GPL v3 for open source projects), until it is replaced
+- GLightbox 3.3 (MIT), the lightbox
 - Leaflet 1.9 (BSD 2-Clause)
 - Font Awesome Free 5.15 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT)
 
 ## Requirements
 
 - Exponential 6 (the legacy kernel with the `standard` design), PHP 8.0 or later.
-- `explayouts` (Exponential Layouts) and `ezjscore` (jQuery 4 and jQuery Migrate 4.0.2, for fancyBox) for the pages and blocks;
+- `explayouts` (Exponential Layouts) and `ezjscore` (jQuery 4, for `cjw_jumper_page.js`) for the pages and blocks;
   explayouts 1.4.53 or later (its slider settings operator for the gallery slider);
   explayouts 1.4.51 or later (`explayouts_ui_api` 1.3.37, `explayouts_ui` 1.3.34) for the item view types of the
   starter settings. An older explayouts draws the same pages but offers only the item views of its block handlers.

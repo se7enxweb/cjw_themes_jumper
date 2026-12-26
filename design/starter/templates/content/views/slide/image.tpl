@@ -1,4 +1,4 @@
-{* v2: themes/cjw_app/content/slide/image.html.twig - the image (cjw_i770, lazy) linking the large one (fancybox
+{* v2: themes/cjw_app/content/slide/image.html.twig - the image (cjw_i770, lazy) linking the large one (lightbox
    group named after the view type and the block, slide-<block id>: one group per gallery), with its caption.
    Input: $node, $view_type, $block. *}
 {def $sl_dm = $node.data_map}

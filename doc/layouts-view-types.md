@@ -64,10 +64,13 @@ ViewTypeNames[list_accordion]=Accordion
 | `thumb_gallery` | `gallery/thumb_gallery.tpl` (swiper with thumbnails) | always `gallery_thumb` |
 | any other (`gallery`, `sushi_bar`) | drawn as the slider | the block's item view (default `slide`) |
 
-The images of a carousel, grid gallery or slider open in fancyBox, one group per block (`carousel-<block id>`,
-`gallery_grid-<block id>`, `slide-<block id>`): two galleries on one page do not mix their images, and the slides
-slick clones for the endless carousel are not counted twice. After fancyBox closes, the carousel turns to the image
-shown last (`javascript/cjw_jumper_page.js`).
+The images of a carousel, grid gallery or slider open in the lightbox (GLightbox, `assets/starter/js/lightbox.js`),
+one group per block (`carousel-<block id>`, `gallery_grid-<block id>`, `slide-<block id>`): two galleries on one page
+do not mix their images, and the slides an endless slider copies are not counted twice. After the lightbox closes, the
+carousel turns to the image shown last. The links keep v2's fancyBox markup: `data-fancybox="<group>"` (an empty
+value opens the link alone), `data-caption`, `data-type="iframe"` and `a.fancybox-pdf` (a frame); Vimeo and YouTube
+links open the service's player in a frame. The lightbox has fancyBox's counter, zoom, slideshow, thumbnails and
+close buttons.
 
 The gallery variants of the toolbox (**Slider**, **Grid gallery**, **Thumb gallery**) are drawn by the same gallery
 templates (`explayouts/block/slider.tpl`, `grid_gallery.tpl`, `thumb_gallery.tpl`) and carry the class
@@ -162,8 +165,7 @@ Set it in the siteaccess's own settings only: the extension's `settings/cjw_jump
 `design/starter/stylesheets/app.css` and `design/starter/javascript/app.js` are built from `assets/starter/` with
 Webpack Encore (`npm ci && npm run build`, see the README): Bootstrap 5.3 set back to v2's Bootstrap 4 look
 (`scss/_variables.scss`, `_grid.scss`, `_bs4-compat.scss`), the theme rules of v2 (`scss/theme/`), and the page
-script without jQuery (`js/page.js`). fancyBox still runs on the page's jQuery 4 (ezjscore); the page loads jQuery
-Migrate 4.0.2 right after jQuery (`pagelayout/head/script.tpl`) for it.
+script without jQuery (`js/page.js`). Only `cjw_jumper_page.js` still uses the page's jQuery 4 (ezjscore).
 
 The sliders of the header images and of the gallery views "Slider" and "Carousel" are Swiper sliders (`js/sliders.js`,
 the Swiper the page has as `window.Swiper` for `nglayouts-standard.js`). Their markup is

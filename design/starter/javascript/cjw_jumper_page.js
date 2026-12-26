@@ -1,7 +1,7 @@
 /*
  * The starter design's page script (v2: themes/cjw_app/page_head_script.html.twig), moved out of the inline script
  * of pagelayout/head/script_inline.tpl so the pages work under a Content Security Policy without 'unsafe-inline':
- * toggle blocks, the chess teaser hover, fancybox PDF links, the jQuery UI datepicker (its button image from
+ * toggle blocks, the chess teaser hover, the jQuery UI datepicker (its button image from
  * <meta name="cjw-jumper-datepicker-button">), the speech bubble of the header (links with data-cjw-bubble="close" /
  * "open"; closeBubble() and showBubble() stay global) and the Leaflet map of a location field
  * (content/parts/leaflet_map_single.tpl, data-cjw-leaflet). Loaded in the page head by pagelayout/head/script.tpl.
@@ -81,14 +81,6 @@
       jQuery('.view-type-teaser_bg_matrix.chess, .view-type-teaser_bg_white.chess').on('mouseleave', function() {
             jQuery(this).find('.bottom').removeClass('full-size');
         });
-
-      if ( jQuery().fancybox ) {
-          jQuery( "a.fancybox-pdf" ).fancybox( { iframe : {
-                                                        preload : false
-                                                    }
-                                             }
-          );
-      }
 
       if ( jQuery().datepicker ) {
             var dateDisplayFormat = 'dd.mm.yy';
@@ -264,64 +256,6 @@
             window['map_' + id] = map;
         });
     });
-
-/*
- * fancyBox of the gallery links (v2: cjwsite.js of the Jac-Example, which fixed this after the app.js build of this
- * design). An endless slider copies slides at both ends (Swiper's .swiper-slide-duplicate; slick's clones in v2), and
- * fancyBox's own binding of [data-fancybox] counted the copies too, so every carousel image showed three times.
- * Handled on the body for links in slider slides, one group per data-fancybox value without the copies (see below);
- * links outside a slider (the fixed grid galleries) keep fancyBox's own binding. After closing, the carousel the link
- * belongs to goes to the image shown last (only that one: a page can have several carousels, and v2's $('.carousel')
- * sent slickGoTo to every one of them).
- */
-jQuery( function( $ ) {
-    var slideLinks = '.slider .swiper-slide:not(.swiper-slide-duplicate) .js-gallery-fancybox';
-    var options = {
-        afterClose: function( instance, current ) {
-            var container = current && current.opts && current.opts.$orig
-                ? $( current.opts.$orig ).closest( '.carousel' ).children( '.slider-frame' ).get( 0 ) : null;
-            var swiper = container && container.swiper;
-
-            $( '.carousel .js-gallery-fancybox, .carousel .js-gallery-fancybox img' )
-                .removeClass( 'fancybox-is-hidden' )
-                .css( { opacity: '', visibility: '' } );
-
-            if ( swiper ) {
-                if ( typeof current.index !== 'undefined' ) {
-                    if ( swiper.params.loop ) {
-                        swiper.slideToLoop( current.index, 0 );
-                    } else {
-                        swiper.slideTo( current.index, 0 );
-                    }
-                }
-                window.setTimeout( function() {
-                    swiper.update();
-                }, 0 );
-            }
-        }
-    };
-
-    // fancyBox's own selector option takes every link of the selector on the page, whatever its data-fancybox
-    // group: two carousels on one page showed each other's images. So the group is collected here: the links of the
-    // same data-fancybox group (carousel-<block id>) outside the copies; a click on a copy opens its original.
-    // Handled on the body, before fancyBox's own handler on the document, which leaves a prevented click alone.
-    $( 'body' ).on( 'click.cjw-gallery', '.slider .swiper-slide .js-gallery-fancybox', function( e ) {
-        var link = $( this );
-        var group = link.attr( 'data-fancybox' ) || '';
-        var items = $( slideLinks ).filter( function() {
-            return ( $( this ).attr( 'data-fancybox' ) || '' ) === group;
-        } );
-        var index = items.index( link.closest( '.swiper-slide-duplicate' ).length
-            ? items.filter( function() { return $( this ).attr( 'href' ) === link.attr( 'href' ); } ).first()
-            : link );
-
-        e.preventDefault();
-        if ( !items.length ) {
-            return;
-        }
-        $.fancybox.open( items, $.extend( {}, options, { $orig: link } ), index < 0 ? 0 : index );
-    } );
-} );
 
 // The gallery of an article (content/parts/related_multimedia.tpl): its navigation (counter and buttons) sits on the
 // bottom of the image, not below a caption. The swiper takes the height of the slide shown (autoHeight), caption
