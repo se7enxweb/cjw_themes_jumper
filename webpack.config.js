@@ -11,7 +11,7 @@ Encore
     .cleanupOutputBeforeBuild()
     // sass-loader without resolve-url-loader: url() values are not rewritten either
     .enableSassLoader((options) => {
-        options.sassOptions = { quietDeps: true, silenceDeprecations: ['mixed-decls', 'import', 'global-builtin', 'color-functions', 'slash-div'] };
+        options.sassOptions = { quietDeps: true, silenceDeprecations: ['mixed-decls', 'slash-div'] };
     }, { resolveUrlLoader: false })
     .enablePostCssLoader()
     // url() values stay as written: they point into design/starter/ (images, fonts) from stylesheets/

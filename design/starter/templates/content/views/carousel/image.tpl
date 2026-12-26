@@ -1,8 +1,8 @@
-{* v2: themes/cjw_app/content/carousel/image.html.twig - a slick slide linking the large image (cjw_i1920, else the
+{* v2: themes/cjw_app/content/carousel/image.html.twig - a slide of the carousel linking the large image (cjw_i1920, else the
    slide's crop) in the fancybox group named after the view type and the block (carousel-<block id>: two carousels
    on one page otherwise showed each other's images in fancyBox), showing the 16:9 crop (cjw_i900_16-9, lazy). The alt
    text is the image's own, else the caption, else the name; the link names it for screen readers and carries the
-   caption. js-gallery-fancybox: cjw_jumper_page.js groups these links without the slides slick clones.
+   caption. js-gallery-fancybox: cjw_jumper_page.js groups these links without the slides the endless carousel copies.
    Input: $node, $view_type, $block. *}
 {def $ci_dm = $node.data_map
      $ci_caption = ''

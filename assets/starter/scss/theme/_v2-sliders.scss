@@ -2,18 +2,17 @@
 // header and the galleries, the carousel and a few last rules. Built after the slider library, as in v2.
 
 
-.slick-slider {
+.slider {
     border-bottom: 1px solid #b4bec7;
     margin-bottom: 1rem;
     padding-bottom: 1rem;
 }
 
-.slick-slider .slick-list {
-    margin: 0 -.5rem;
-}
+// The gallery slider's 1rem between its items is Swiper's spaceBetween (js/sliders.js), where v2 gave slick's list
+// -.5rem and each slide .5rem on both sides.
 
-.slick-slider .slick-next,
-.slick-slider .slick-prev {
+.slider .slider-next,
+.slider .slider-prev {
     background-color: rgba(0,0,0,.5);
     background-position: 50%;
     background-repeat: no-repeat;
@@ -23,36 +22,32 @@
     z-index: 10;
 }
 
-.slick-slider .slick-next:before,
-.slick-slider .slick-prev:before {
+.slider .slider-next:before,
+.slider .slider-prev:before {
     content: " ";
 }
 
-.slick-slider .slick-prev {
+.slider .slider-prev {
     background-image: url(../images/grafiken/icon-arrow_left_white.png);
     left: 0;
 }
 
-.slick-slider .slick-prev.slick-disabled {
+.slider .slider-prev.slider-disabled {
     background-image: url(../images/grafiken/icon-arrow_left_trans.png);
     background-size: 18px 26px;
 }
 
-.slick-slider .slick-next {
+.slider .slider-next {
     background-image: url(../images/grafiken/icon-arrow_right_white.png);
     right: 0;
 }
 
-.slick-slider .slick-next.slick-disabled {
+.slider .slider-next.slider-disabled {
     background-image: url(../images/grafiken/icon-arrow_right_trans.png);
     background-size: 18px 26px;
 }
 
-.slick-slider .slick-slide {
-    margin: 0 .5rem;
-}
-
-.slick-slider .slick-slide .ezxmltext-field p {
+.slider .swiper-slide .ezxmltext-field p {
     color: #062845;
     margin: .5rem 0 0;
 }
@@ -62,8 +57,8 @@
     padding-bottom: 0;
 }
 
-.carousel .slick-next,
-.carousel .slick-prev {
+.carousel .slider-next,
+.carousel .slider-prev {
     background-color: inherit;
     background-position: 50%;
     background-repeat: no-repeat;
@@ -73,50 +68,53 @@
     z-index: 10;
 }
 
-.carousel .slick-prev {
+.carousel .slider-prev {
     background-image: url(../images/grafiken/icon-arrow_left_57x74.png);
     left: 10%;
 }
 
 @media (max-width: 1199.98px) {
-    .carousel .slick-prev {
+    .carousel .slider-prev {
         left: 6%;
     }
 }
 
-.carousel .slick-next {
+.carousel .slider-next {
     background-image: url(../images/grafiken/icon-arrow_right_57x74.png);
     right: 10%;
 }
 
 @media (max-width: 1199.98px) {
-    .carousel .slick-next {
+    .carousel .slider-next {
         right: 6%;
     }
 }
 
-.carousel .slick-list {
-    margin: 0;
+// slick left the carousel's buttons out up to 767px wide
+@media (max-width: 767.98px) {
+    .carousel .slider-prev,
+    .carousel .slider-next {
+        display: none;
+    }
 }
 
-.carousel .slick-list .slick-slide {
-    margin: 0;
+.carousel .swiper-slide {
     opacity: .7;
     padding: 0 .25rem;
 }
 
 @media (max-width: 575.98px) {
-    .carousel .slick-list .slick-slide {
+    .carousel .swiper-slide {
         padding: 0;
     }
 }
 
-.carousel .slick-list .slick-slide img {
+.carousel .swiper-slide img {
     width: 100%;
 }
 
-.carousel .slick-list .slick-slide.slick-center,
-.carousel .slick-list .slick-slide.slick-center .slick-slide {
+.carousel .swiper-slide.swiper-slide-active,
+.carousel .swiper-slide.swiper-slide-active .swiper-slide {
     opacity: 1;
 }
 

@@ -1,0 +1,150 @@
+// The sliders of the header images and of the gallery views "Slider" and "Carousel" (js/sliders.js): Swiper moves
+// the slides, the script adds the previous and next buttons (.slider-prev, .slider-next) and the dots (.slider-dots)
+// to the slider (.slider). These are the base rules slick's stylesheets gave the same parts in v2; the theme's rules
+// (theme/_v2-sliders.scss) come after them, as they did.
+
+.slider {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    -webkit-touch-callout: none;
+    user-select: none;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+// the frame the slides move in (what Swiper's stylesheet gives a .swiper-container), and the slides' row, both without
+// Swiper's z-index: the site logo of the header (.site-logo) lies over the header images, as with slick
+.slider .swiper-wrapper {
+    z-index: auto;
+}
+
+.slider-frame {
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+}
+
+.slider .swiper-slide img {
+    display: block;
+}
+
+// an item in its slide (js/sliders.js), as slick 1.8 drew it
+.slider-item {
+    display: inline-block;
+    width: 100%;
+}
+
+.slider-prev,
+.slider-next {
+    position: absolute;
+    display: block;
+    top: 50%;
+    transform: translate(0, -50%);
+    height: 20px;
+    width: 20px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    line-height: 0;
+    cursor: pointer;
+}
+
+.slider-prev:focus,
+.slider-next:focus {
+    outline: none;
+}
+
+.slider-prev {
+    left: -25px;
+}
+
+.slider-next {
+    right: -25px;
+}
+
+// The dots: one bullet of the slick font per slide
+
+@font-face {
+    font-family: "slick";
+    src: url(../fonts/slick/slick.woff) format("woff"), url(../fonts/slick/slick.ttf) format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+.slider.has-dots {
+    margin-bottom: 30px;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: -25px;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.slider-dots li {
+    position: relative;
+    display: inline-block;
+    height: 20px;
+    width: 20px;
+    margin: 0 5px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.slider-dots button {
+    display: block;
+    height: 20px;
+    width: 20px;
+    padding: 5px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    line-height: 0;
+    cursor: pointer;
+}
+
+.slider-dots button:before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    content: "\2022";
+    font-family: "slick";
+    font-size: 6px;
+    line-height: 20px;
+    text-align: center;
+    color: #000;
+    opacity: .25;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.slider-dots button:hover,
+.slider-dots button:focus {
+    outline: none;
+}
+
+.slider-dots button:hover:before,
+.slider-dots button:focus:before {
+    opacity: 1;
+}
+
+.slider-dots .slider-dot-active button:before {
+    color: #000;
+    opacity: .75;
+}

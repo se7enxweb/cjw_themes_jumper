@@ -267,30 +267,35 @@
 
 /*
  * fancyBox of the gallery links (v2: cjwsite.js of the Jac-Example, which fixed this after the app.js build of this
- * design). slick clones slides at both ends of an endless carousel, and fancyBox's own binding of [data-fancybox]
- * counted the clones too, so every carousel image showed three times. Handled on the body for links in slick slides,
- * one group per data-fancybox value without the clones (see below); links outside a slick slide (the fixed grid
- * galleries) keep fancyBox's own binding. After closing, the carousel the link belongs
- * to goes to the image shown last (only that one: a page can have several carousels, and v2's $('.carousel') sent
- * slickGoTo to every one of them).
+ * design). An endless slider copies slides at both ends (Swiper's .swiper-slide-duplicate; slick's clones in v2), and
+ * fancyBox's own binding of [data-fancybox] counted the copies too, so every carousel image showed three times.
+ * Handled on the body for links in slider slides, one group per data-fancybox value without the copies (see below);
+ * links outside a slider (the fixed grid galleries) keep fancyBox's own binding. After closing, the carousel the link
+ * belongs to goes to the image shown last (only that one: a page can have several carousels, and v2's $('.carousel')
+ * sent slickGoTo to every one of them).
  */
 jQuery( function( $ ) {
-    var slideLinks = '.slick-slide:not(.slick-cloned) .js-gallery-fancybox';
+    var slideLinks = '.slider .swiper-slide:not(.swiper-slide-duplicate) .js-gallery-fancybox';
     var options = {
         afterClose: function( instance, current ) {
-            var carousel = current && current.opts && current.opts.$orig
-                ? $( current.opts.$orig ).closest( '.carousel.slick-initialized' ) : $();
+            var container = current && current.opts && current.opts.$orig
+                ? $( current.opts.$orig ).closest( '.carousel' ).children( '.slider-frame' ).get( 0 ) : null;
+            var swiper = container && container.swiper;
 
             $( '.carousel .js-gallery-fancybox, .carousel .js-gallery-fancybox img' )
                 .removeClass( 'fancybox-is-hidden' )
                 .css( { opacity: '', visibility: '' } );
 
-            if ( carousel.length ) {
+            if ( swiper ) {
                 if ( typeof current.index !== 'undefined' ) {
-                    carousel.slick( 'slickGoTo', current.index, true );
+                    if ( swiper.params.loop ) {
+                        swiper.slideToLoop( current.index, 0 );
+                    } else {
+                        swiper.slideTo( current.index, 0 );
+                    }
                 }
                 window.setTimeout( function() {
-                    carousel.slick( 'setPosition' );
+                    swiper.update();
                 }, 0 );
             }
         }
@@ -298,15 +303,15 @@ jQuery( function( $ ) {
 
     // fancyBox's own selector option takes every link of the selector on the page, whatever its data-fancybox
     // group: two carousels on one page showed each other's images. So the group is collected here: the links of the
-    // same data-fancybox group (carousel-<block id>) outside the clones; a click on a clone opens its original.
+    // same data-fancybox group (carousel-<block id>) outside the copies; a click on a copy opens its original.
     // Handled on the body, before fancyBox's own handler on the document, which leaves a prevented click alone.
-    $( 'body' ).on( 'click.cjw-gallery', '.slick-slide .js-gallery-fancybox', function( e ) {
+    $( 'body' ).on( 'click.cjw-gallery', '.slider .swiper-slide .js-gallery-fancybox', function( e ) {
         var link = $( this );
         var group = link.attr( 'data-fancybox' ) || '';
         var items = $( slideLinks ).filter( function() {
             return ( $( this ).attr( 'data-fancybox' ) || '' ) === group;
         } );
-        var index = items.index( link.closest( '.slick-cloned' ).length
+        var index = items.index( link.closest( '.swiper-slide-duplicate' ).length
             ? items.filter( function() { return $( this ).attr( 'href' ) === link.attr( 'href' ); } ).first()
             : link );
 

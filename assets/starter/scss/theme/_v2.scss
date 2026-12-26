@@ -1017,11 +1017,11 @@ hr {
     padding: 0;
 }
 
-.site-header .container-fluid .background-container .head-image-slider .slick-slide img.img-fluid,
-.site-header .container-lg .background-container .head-image-slider .slick-slide img.img-fluid,
-.site-header .container-md .background-container .head-image-slider .slick-slide img.img-fluid,
-.site-header .container-sm .background-container .head-image-slider .slick-slide img.img-fluid,
-.site-header .container-xl .background-container .head-image-slider .slick-slide img.img-fluid {
+.site-header .container-fluid .background-container .head-image-slider .swiper-slide img.img-fluid,
+.site-header .container-lg .background-container .head-image-slider .swiper-slide img.img-fluid,
+.site-header .container-md .background-container .head-image-slider .swiper-slide img.img-fluid,
+.site-header .container-sm .background-container .head-image-slider .swiper-slide img.img-fluid,
+.site-header .container-xl .background-container .head-image-slider .swiper-slide img.img-fluid {
     height: 28.063rem;
     -o-object-fit: cover;
     object-fit: cover;
@@ -1031,39 +1031,39 @@ hr {
 }
 
 @media (max-width: 1199.98px) {
-    .site-header .container-fluid .background-container .head-image-slider .slick-slide img.img-fluid,
-    .site-header .container-lg .background-container .head-image-slider .slick-slide img.img-fluid,
-    .site-header .container-md .background-container .head-image-slider .slick-slide img.img-fluid,
-    .site-header .container-sm .background-container .head-image-slider .slick-slide img.img-fluid,
-    .site-header .container-xl .background-container .head-image-slider .slick-slide img.img-fluid {
+    .site-header .container-fluid .background-container .head-image-slider .swiper-slide img.img-fluid,
+    .site-header .container-lg .background-container .head-image-slider .swiper-slide img.img-fluid,
+    .site-header .container-md .background-container .head-image-slider .swiper-slide img.img-fluid,
+    .site-header .container-sm .background-container .head-image-slider .swiper-slide img.img-fluid,
+    .site-header .container-xl .background-container .head-image-slider .swiper-slide img.img-fluid {
         height: 14.032rem;
     }
 }
 
 .site-header .container-fluid .background-container.large,
-.site-header .container-fluid .background-container.large .head-image-slider .slick-slide img.img-fluid,
+.site-header .container-fluid .background-container.large .head-image-slider .swiper-slide img.img-fluid,
 .site-header .container-lg .background-container.large,
-.site-header .container-lg .background-container.large .head-image-slider .slick-slide img.img-fluid,
+.site-header .container-lg .background-container.large .head-image-slider .swiper-slide img.img-fluid,
 .site-header .container-md .background-container.large,
-.site-header .container-md .background-container.large .head-image-slider .slick-slide img.img-fluid,
+.site-header .container-md .background-container.large .head-image-slider .swiper-slide img.img-fluid,
 .site-header .container-sm .background-container.large,
-.site-header .container-sm .background-container.large .head-image-slider .slick-slide img.img-fluid,
+.site-header .container-sm .background-container.large .head-image-slider .swiper-slide img.img-fluid,
 .site-header .container-xl .background-container.large,
-.site-header .container-xl .background-container.large .head-image-slider .slick-slide img.img-fluid {
+.site-header .container-xl .background-container.large .head-image-slider .swiper-slide img.img-fluid {
     height: 37.5rem;
 }
 
 @media (max-width: 1199.98px) {
     .site-header .container-fluid .background-container.large,
-    .site-header .container-fluid .background-container.large .head-image-slider .slick-slide img.img-fluid,
+    .site-header .container-fluid .background-container.large .head-image-slider .swiper-slide img.img-fluid,
     .site-header .container-lg .background-container.large,
-    .site-header .container-lg .background-container.large .head-image-slider .slick-slide img.img-fluid,
+    .site-header .container-lg .background-container.large .head-image-slider .swiper-slide img.img-fluid,
     .site-header .container-md .background-container.large,
-    .site-header .container-md .background-container.large .head-image-slider .slick-slide img.img-fluid,
+    .site-header .container-md .background-container.large .head-image-slider .swiper-slide img.img-fluid,
     .site-header .container-sm .background-container.large,
-    .site-header .container-sm .background-container.large .head-image-slider .slick-slide img.img-fluid,
+    .site-header .container-sm .background-container.large .head-image-slider .swiper-slide img.img-fluid,
     .site-header .container-xl .background-container.large,
-    .site-header .container-xl .background-container.large .head-image-slider .slick-slide img.img-fluid {
+    .site-header .container-xl .background-container.large .head-image-slider .swiper-slide img.img-fluid {
         height: 14.032rem;
     }
 }
@@ -3300,7 +3300,7 @@ button {
     z-index: 10;
 }
 
-.slick-slider .embed-video-container .embed-video {
+.slider .embed-video-container .embed-video {
     background-color: #062845;
     padding-top: 66.6%;
 }

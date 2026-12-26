@@ -48,10 +48,13 @@
 {/if}
 
 {if $hd_banners|count|gt( 1 )}
-                            <div class="head-image-slider slick-slider no-arrows"
-                     data-slick='{ldelim} "arrows" : true, "autoplay" : false, "autoplaySpeed" : 6000, "fade": true, "speed" : 1000 {rdelim}'>
+                            <div class="head-image-slider slider no-arrows"
+                     data-slider='{ldelim} "arrows" : true, "autoplay" : false, "autoplaySpeed" : 6000, "fade": true, "speed" : 1000 {rdelim}'
+                     data-label-prev="{'Previous'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next'|i18n( 'design/starter/gallery' )|wash}">
+                                <div class="slider-frame">
+                                    <div class="swiper-wrapper">{* each banner is a slide: app.js puts it into one *}
 {foreach $hd_banners as $hd_banner}
-                                            <div class="slick-content-container">
+                                            <div class="head-image-slide">
     {def $hd_bubble = fetch( 'content', 'list', hash( 'parent_node_id', $hd_banner.node_id, 'class_filter_type', 'include',
                                                      'class_filter_array', array( 'ng_shortcut' ), 'limit', 1 ) )}
     {if $hd_bubble|count}{include uri='design:pagelayout/header/speechbubble.tpl' shortcut=$hd_bubble[0]}{/if}
@@ -68,6 +71,8 @@
     {/if}
                         </div>
 {/foreach}
+                                    </div>
+                                </div>
                                     </div>
 {/if}
 
