@@ -254,3 +254,14 @@ button.close {
 .media-body {
     flex: 1;
 }
+
+// Bootstrap 5 takes the brand's size and margin and the toggler's border from custom properties set on .navbar; the
+// brand and the toggler (close) of the offcanvas menu sit outside a .navbar
+.navbar-brand {
+    font-size: $navbar-brand-font-size;
+    margin-right: $navbar-brand-margin-end;
+}
+
+.navbar-toggler {
+    border: $border-width solid transparent;
+}

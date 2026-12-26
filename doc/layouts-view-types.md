@@ -162,8 +162,17 @@ Set it in the siteaccess's own settings only: the extension's `settings/cjw_jump
 `design/starter/stylesheets/app.css` and `design/starter/javascript/app.js` are built from `assets/starter/` with
 Webpack Encore (`npm ci && npm run build`, see the README): Bootstrap 5.3 set back to v2's Bootstrap 4 look
 (`scss/_variables.scss`, `_grid.scss`, `_bs4-compat.scss`), the theme rules of v2 (`scss/theme/`), and the page
-script without jQuery (`js/page.js`). The slick sliders and fancyBox still run on the page's jQuery 4 (ezjscore); the
-page loads jQuery Migrate 4.0.2 right after jQuery (`pagelayout/head/script.tpl`) for them. `doc/source/` keeps v2's
+script without jQuery (`js/page.js`). fancyBox still runs on the page's jQuery 4 (ezjscore); the page loads jQuery
+Migrate 4.0.2 right after jQuery (`pagelayout/head/script.tpl`) for it.
+
+The sliders of the header images and of the gallery views "Slider" and "Carousel" are Swiper sliders (`js/sliders.js`,
+the Swiper the page has as `window.Swiper` for `nglayouts-standard.js`). Their markup is
+`<div class="slider" data-slider='...'><div class="slider-frame"><div class="swiper-wrapper">` with the items in
+the wrapper; every element there becomes a slide (not a `.swiper-container`: `nglayouts-standard.css` sizes every
+element in the slides of those). `data-slider` holds the settings in slick's terms as
+`explayouts_slider_settings` writes them (slidesToShow, arrows, dots, infinite, fade, autoplay, autoplaySpeed, speed,
+responsive); the script translates them to Swiper's and adds the buttons (`.slider-prev`, `.slider-next`) and the dots
+(`.slider-dots`). The carousel carries `data-carousel` instead of settings. `doc/source/` keeps v2's
 compiled files for reference.
 
 Templates and content written for Bootstrap 4 keep working: `data-toggle`, `data-target`, `data-parent` and

@@ -7,7 +7,7 @@
    Last, cjw_gallery_fixed.js: the layout of JAC's fixed grid galleries (not in v2's app.js).
    v2's third-party script (optimale-praesentation "boot") is JAC's own account and is not carried (plan D-10). *}
 {* jQuery Migrate is named here: ezjscore 6.0.15 no longer adds it to ezjsc::jquery (LocalScripts[jqueryMigrate]
-   is empty), and the jQuery plugins in app.js (slick of the sliders, fancyBox) need the functions jQuery 4 removed
+   is empty), and fancyBox in app.js needs the functions jQuery 4 removed
    ($.isFunction, $.isArray, $.type ...). *}
 {ezscript_load( array( 'ezjsc::jquery',
                        'jquery-migrate-4.0.2.min.js',
