@@ -1,9 +1,9 @@
 {* v2: themes/cjw_app/content/gallery_grid_fixed_{height,width}/image.html.twig - the image (cjw_i770, lazy). The alt
    text is the image's own, else the caption, else the name; the link names it for screen readers.
    With the block's "Enable lightbox" on, the image links the large one (cjw_i1920, else cjw_i1200) and opens it in
-   fancyBox, as in v2 and as the other galleries of the design (gallery_grid, carousel, slide): app.js binds every
-   [data-fancybox] link (fancyBox 3 runs on jQuery 4 with jQuery Migrate, see pagelayout/head/script.tpl). The group
-   is the block, so the arrows page through this gallery only; the caption is shown below the image. Without the
+   the lightbox, as in v2 and as the other galleries of the design (gallery_grid, carousel, slide): app.js opens every
+   [data-fancybox] link (v2's fancyBox markup) in GLightbox. The group is the block, so the arrows page through this
+   gallery only; the caption is shown at the bottom. Without the
    lightbox the image links its node, as the gallery blocks of explayouts do (block/parts/gallery_item.tpl).
    Input: $node, $view_type, $fi_class ('gallery-fixed-height' or 'gallery-fixed-width'), $block (false outside a block). *}
 {def $fi_dm = $node.data_map

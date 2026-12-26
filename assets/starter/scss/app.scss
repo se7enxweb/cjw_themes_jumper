@@ -3,7 +3,7 @@
 // Bootstrap 5 (set back to v2's Bootstrap 4 look) and the Bootstrap 4 compatibility layer, the theme, and the base of
 // the sliders with the theme rules that came after slick in v2.
 @import "vendor";
-@import "~@fancyapps/fancybox/dist/jquery.fancybox";
+@import "~glightbox/dist/css/glightbox";
 @import "~swiper/dist/css/swiper";
 @import "bootstrap";
 @import "bs4-compat";
@@ -11,3 +11,4 @@
 
 @import "sliders";
 @import "theme/v2-sliders";
+@import "lightbox";

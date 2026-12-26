@@ -1,5 +1,5 @@
 {* v2: themes/cjw_app/content/gallery_grid/image.html.twig - the image (cjw_i770, lazy) linking the large one in the
-   fancybox group named after the view type and the block (gallery_grid-<block id>, one group per gallery).
+   lightbox group named after the view type and the block (gallery_grid-<block id>, one group per gallery).
    Input: $node, $view_type, $block. *}
 {def $gi_dm = $node.data_map}
 <div class="view-type view-type-{$view_type|wash} image vl3">

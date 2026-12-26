@@ -20,10 +20,10 @@
         "webpack-cli": "6.0.1"
     },
     "dependencies": {
-        "@fancyapps/fancybox": "3.5.7",
         "@fortawesome/fontawesome-free": "5.15.4",
         "@popperjs/core": "2.11.8",
         "bootstrap": "5.3.8",
+        "glightbox": "3.3.1",
         "leaflet": "1.9.4",
         "swiper": "4.5.1"
     },
