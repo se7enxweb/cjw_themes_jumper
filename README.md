@@ -79,7 +79,7 @@ Built into `app.css` and `app.js` (versions in `package-lock.json`):
 ## Requirements
 
 - Exponential 6 (the legacy kernel with the `standard` design), PHP 8.0 or later.
-- `explayouts` (Exponential Layouts) and `ezjscore` (jQuery 4, for `cjw_jumper_page.js`) for the pages and blocks;
+- `explayouts` (Exponential Layouts) and `ezjscore` (its packer, for the scripts and stylesheets) for the pages and blocks;
   explayouts 1.4.53 or later (its slider settings operator for the gallery slider);
   explayouts 1.4.51 or later (`explayouts_ui_api` 1.3.37, `explayouts_ui` 1.3.34) for the item view types of the
   starter settings. An older explayouts draws the same pages but offers only the item views of its block handlers.

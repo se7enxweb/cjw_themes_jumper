@@ -165,7 +165,7 @@ Set it in the siteaccess's own settings only: the extension's `settings/cjw_jump
 `design/starter/stylesheets/app.css` and `design/starter/javascript/app.js` are built from `assets/starter/` with
 Webpack Encore (`npm ci && npm run build`, see the README): Bootstrap 5.3 set back to v2's Bootstrap 4 look
 (`scss/_variables.scss`, `_grid.scss`, `_bs4-compat.scss`), the theme rules of v2 (`scss/theme/`), and the page
-script without jQuery (`js/page.js`). Only `cjw_jumper_page.js` still uses the page's jQuery 4 (ezjscore).
+script without jQuery (`js/page.js`). The pages load no jQuery: `cjw_jumper_page.js` does without it too.
 
 The sliders of the header images and of the gallery views "Slider" and "Carousel" are Swiper sliders (`js/sliders.js`,
 the Swiper the page has as `window.Swiper` for `nglayouts-standard.js`). Their markup is
