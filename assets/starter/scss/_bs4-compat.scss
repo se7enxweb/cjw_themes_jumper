@@ -1,0 +1,256 @@
+// A small compatibility layer: Bootstrap 4 classes and looks that Bootstrap 5 dropped or changed, for the templates
+// and the content written for Bootstrap 4. Rules as in Bootstrap 4.6 (MIT), with v2's variables.
+
+// Reboot: lists and labels as in Bootstrap 4
+ol,
+ul {
+    padding-left: 40px;
+}
+
+label {
+    margin-bottom: .5rem;
+}
+
+.sr-only,
+.sr-only-focusable:not(:focus) {
+    @include visually-hidden();
+}
+
+// Grid
+.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+
+    > .col,
+    > [class*="col-"] {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
+// Tables: Bootstrap 4 draws the borders on the top of the cells and leaves their background and color alone
+.table > :not(caption) > * > * {
+    color: inherit;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.table td,
+.table th {
+    padding: .75rem;
+    vertical-align: top;
+    border-top: 1px solid $table-border-color;
+}
+
+.table thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid $table-border-color;
+}
+
+.table tbody + tbody {
+    border-top: 2px solid $table-border-color;
+}
+
+.table-sm td,
+.table-sm th {
+    padding: .3rem;
+}
+
+.table-bordered,
+.table-bordered td,
+.table-bordered th {
+    border: 1px solid $table-border-color;
+}
+
+.table-bordered thead td,
+.table-bordered thead th {
+    border-bottom-width: 2px;
+}
+
+.table-borderless td,
+.table-borderless th,
+.table-borderless thead th,
+.table-borderless tbody + tbody {
+    border: 0;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, .05);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, .075);
+}
+
+// Forms
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -5px;
+    margin-left: -5px;
+
+    > .col,
+    > [class*="col-"] {
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+}
+
+.form-control-file,
+.form-control-range {
+    display: block;
+    width: 100%;
+}
+
+.form-control {
+    height: calc(1.5em + .75rem + 2px);
+}
+
+textarea.form-control,
+select.form-control[size],
+select.form-control[multiple] {
+    height: auto;
+}
+
+select.form-control {
+    appearance: auto;
+}
+
+.form-check {
+    position: relative;
+    display: block;
+    padding-left: 1.25rem;
+}
+
+.form-check-input {
+    position: absolute;
+    margin-top: .3rem;
+    margin-left: -1.25rem;
+
+    &[disabled] ~ .form-check-label,
+    &:disabled ~ .form-check-label {
+        color: $text-muted;
+    }
+}
+
+.form-check-label {
+    margin-bottom: 0;
+}
+
+.form-check-inline {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 0;
+    margin-right: .75rem;
+
+    .form-check-input {
+        position: static;
+        margin-top: 0;
+        margin-right: .3125rem;
+        margin-left: 0;
+    }
+}
+
+.input-group-append,
+.input-group-prepend {
+    display: flex;
+}
+
+.input-group-append {
+    margin-left: -1px;
+}
+
+.input-group-prepend {
+    margin-right: -1px;
+}
+
+// Buttons, close button and badges
+.btn-block {
+    display: block;
+    width: 100%;
+
+    + .btn-block {
+        margin-top: .5rem;
+    }
+}
+
+.close {
+    float: right;
+    font-size: $font-size-base * 1.5;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: .5;
+
+    &:hover {
+        color: #000;
+        text-decoration: none;
+    }
+}
+
+button.close {
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+}
+
+.badge-pill {
+    padding-right: .6em;
+    padding-left: .6em;
+    border-radius: 10rem;
+}
+
+@each $color, $value in $theme-colors {
+    .badge-#{$color} {
+        color: color-contrast($value);
+        background-color: $value;
+    }
+}
+
+// Embeds (Bootstrap 5: .ratio)
+.embed-responsive {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+
+    &::before {
+        display: block;
+        content: "";
+    }
+
+    .embed-responsive-item,
+    iframe,
+    embed,
+    object,
+    video {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
+
+.embed-responsive-21by9::before { padding-top: 42.857143%; }
+.embed-responsive-16by9::before { padding-top: 56.25%; }
+.embed-responsive-4by3::before { padding-top: 75%; }
+.embed-responsive-1by1::before { padding-top: 100%; }
+
+// Media object
+.media {
+    display: flex;
+    align-items: flex-start;
+}
+
+.media-body {
+    flex: 1;
+}

@@ -14,6 +14,6 @@
 - Templates carry no fixed `style=""`: fixed styles go in `design/starter/stylesheets/starter.css`. Only values
   computed from the content (a background image, a width) stay inline, and the mail templates.
 - `source/` keeps the compiled stylesheet and script of the v2 starter site the design was ported from, for
-  reference. `design/starter/javascript/app.js` is written from `source/app.js` by a script; its header names every
-  change, so never edit it by hand.
+  reference. `design/starter/stylesheets/app.css` and `design/starter/javascript/app.js` are built from
+  `assets/starter/` (`npm ci && npm run build`); never edit the built files by hand.
 - Each change adds its entry to `CHANGELOG.md`.

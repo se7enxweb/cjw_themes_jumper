@@ -1,0 +1,28 @@
+// The grid as Bootstrap 4 has it, built with Bootstrap 5's mixins: only the column classes (.col, .col-*, of every
+// breakpoint) get the gutters, the full width and position: relative. Bootstrap 5 gives them to every child of a
+// .row, which the starter's templates (rows with children of their own classes) do not expect.
+.row {
+    @include make-row();
+}
+
+%bs4-grid-column {
+    position: relative;
+    @include make-col-ready();
+}
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+
+    .col#{$infix},
+    .col#{$infix}-auto {
+        @extend %bs4-grid-column;
+    }
+
+    @for $i from 1 through $grid-columns {
+        .col#{$infix}-#{$i} {
+            @extend %bs4-grid-column;
+        }
+    }
+}
+
+@include make-grid-columns();

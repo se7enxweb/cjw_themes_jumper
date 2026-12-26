@@ -1,0 +1,8 @@
+// Libraries of the page that come before Bootstrap, as in v2: Font Awesome 5 (its fonts are in design/starter/fonts)
+// and Leaflet (its images are in design/starter/images/build, see postcss.config.js).
+$fa-font-path: "../fonts";
+@import "~@fortawesome/fontawesome-free/scss/fontawesome";
+@import "~@fortawesome/fontawesome-free/scss/solid";
+@import "~@fortawesome/fontawesome-free/scss/regular";
+@import "~@fortawesome/fontawesome-free/scss/brands";
+@import "~leaflet/dist/leaflet";

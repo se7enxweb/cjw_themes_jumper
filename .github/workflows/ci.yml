@@ -52,3 +52,19 @@ jobs:
           e=$(grep -oE "'Version'[^,]*" ezinfo.php | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)
           echo "extension.xml: $x  ezinfo.php: $e"
           if [ -n "$e" ] && [ "$x" != "$e" ]; then echo "::error::versions differ"; exit 1; fi
+
+  assets:
+    name: app.css and app.js match their sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: npm ci && npm run build
+        run: npm ci && npm run build
+      - name: the committed build files are the build of the sources
+        run: |
+          git diff --stat --exit-code -- design/starter/stylesheets/app.css design/starter/javascript/app.js \
+            || { echo "::error::app.css or app.js differ from a build of assets/starter (run npm ci && npm run build)"; exit 1; }
