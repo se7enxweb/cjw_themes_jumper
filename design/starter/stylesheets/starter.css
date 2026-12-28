@@ -114,20 +114,17 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
 .ngl-vt-list_accordion .list-row { display: grid; grid-gap: 1rem; }
 .view-type-accordion.vl10 {
   background-color: #f2f4f6;
-  padding: 1.25rem 1.5rem;
 }
 .view-type-accordion.vl10 .title {
   margin: 0;
-  position: relative;
-  padding-right: 2.5rem;
 }
-.view-type-accordion.vl10 .title a { display: block; color: inherit; text-decoration: none; }
+.view-type-accordion.vl10 .title a { display: block; position: relative; padding: 1.25rem 4rem 1.25rem 1.5rem; color: inherit; text-decoration: none; }
 /* the arrow: up when open, down when closed */
 .view-type-accordion.vl10 .title a::after {
   content: "";
   position: absolute;
   top: 50%;
-  right: .25rem;
+  right: 1.75rem;
   width: .75rem;
   height: .75rem;
   border-right: 2px solid currentColor;
@@ -138,8 +135,8 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
 .view-type-accordion.vl10 .title a.collapsed::after { transform: translateY(-75%) rotate(45deg); }
 .view-type-accordion.vl10 .accordion-body {
   border-top: 1px solid #b4bec7;
-  padding-top: 1rem;
-  margin-top: 1.25rem;
+  padding: 1rem 0 1.25rem;
+  margin: 0 1.5rem;
 }
 .view-type-accordion.vl10 .accordion-body p:last-child { margin-bottom: 0; }
 .view-type-accordion.vl10 .short + .read-more { display: inline-block; margin-top: .75rem; }
