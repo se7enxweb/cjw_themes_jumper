@@ -11,7 +11,7 @@
 {set $sv_poster = cond( $sv_poster|ne( '' ), $sv_poster|ezroot( 'no' ), 'images/video_poster.png'|ezdesign( 'no' ) )}
 {/if}
         <div class="embed-video-container">
-                <a data-fancybox="{$view_type|wash}{if is_set( $block.id )}-{$block.id|wash}{/if}" href="https://vimeo.com/{$sv_id|wash}?dnt=1" title="{$node.name|wash}" class="cjw-video-slide-link">
+                <a data-fancybox="{$view_type|wash}{if is_set( $block.id )}-{$block.id|wash}{/if}" href="https://vimeo.com/{$sv_id|wash}?dnt=1" class="cjw-video-slide-link">
                     <span class="cjw-video-slide-media">
                         <img class="cjw-video-slide-poster" src="{$sv_poster|wash}" alt="{$node.name|wash}" />
                         <img class="play" src={'icons/icon-play.png'|ezimage} alt="" />

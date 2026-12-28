@@ -48,10 +48,6 @@
                     </div>
     {else}
                     {include uri='design:content/form/form.tpl' fm_node=$node fm_style='cjw' fm_control='form-control'}
-
-                        <p>
-                            * {'Required fields'|i18n( 'design/starter/form' )}
-                        </p>
     {/if}
                 </div>
             </div>

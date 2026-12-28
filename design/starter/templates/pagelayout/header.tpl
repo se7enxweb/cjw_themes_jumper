@@ -1,7 +1,8 @@
 {* The site header (v2: themes/cjw_app/page_header.html.twig): the base navigation, the header image (a slider
    when the page has several header images, else one background image found on the way up to the root, else
    the design's fallback image, in data-background-image, set by app.js), the speech bubble of a single header image's shortcut, the offcanvas menu and
-   the colour row with the logo. *}
+   the colour row with the logo. It is a div.site-header inside the page's header element (header.page-header of
+   the page layout and the layouts). *}
 {def $hd_classes = ezini( 'Header', 'HeadImageClasses', 'cjw_jumper.ini' )
      $hd_banners = array()
      $hd_shortcut = false()
@@ -35,7 +36,7 @@
         {set $hd_image = cond( $pl_large_header, ezini( 'Header', 'FallbackImageLanding', 'cjw_jumper.ini' ), ezini( 'Header', 'FallbackImage', 'cjw_jumper.ini' ) )|ezimage( 'no' )}
     {/if}
 {/if}
-        <header class="site-header">
+        <div class="site-header">
     <div class="container">
 {include uri='design:pagelayout/header/base_menu.tpl'}
             </div>
@@ -50,7 +51,7 @@
 {if $hd_banners|count|gt( 1 )}
                             <div class="head-image-slider slider no-arrows"
                      data-slider='{ldelim} "arrows" : true, "autoplay" : false, "autoplaySpeed" : 6000, "fade": true, "speed" : 1000 {rdelim}'
-                     data-label-prev="{'Previous'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next'|i18n( 'design/starter/gallery' )|wash}">
+                     data-label-prev="{'Previous image'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next image'|i18n( 'design/starter/gallery' )|wash}">
                                 <div class="slider-frame">
                                     <div class="swiper-wrapper">{* each banner is a slide: app.js puts it into one *}
 {foreach $hd_banners as $hd_banner}
@@ -92,5 +93,5 @@
                             </div>
         </div>
     </div>
-</header>
+</div>
 {undef $hd_classes $hd_banners $hd_shortcut $hd_image}

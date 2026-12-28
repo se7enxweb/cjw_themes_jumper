@@ -5,7 +5,7 @@
                             <br />
 
                             <div class="toggle-block  state-opened">
-                                <div class="control">
+                                <div class="control" role="button" tabindex="0" aria-expanded="true">
                                     <span class="text-is-closed"><strong>{'Map:'|i18n( 'design/starter/full' )}</strong> {'Open'|i18n( 'design/starter/full' )}</span>
                                     <span class="text-is-opened"><strong>{'Map:'|i18n( 'design/starter/full' )}</strong> {'Close'|i18n( 'design/starter/full' )}</span>
                                 </div>

@@ -9,7 +9,7 @@
 
     <header class="article-header">
         <h2 class="title">
-            {if $sa_link}<a href={$node.url_alias|ezurl}>{/if}
+            {if $sa_link}<a class="card-link" href={$node.url_alias|ezurl}>{/if}
                 {include uri='design:content/item_parts/title.tpl' it_node=$node}
             {if $sa_link}</a>{/if}
         </h2>

@@ -1,11 +1,12 @@
 {* Item view "tile" (v2: cjw_app/content/tile.html.twig): a link with the teaser image (16:9) as background,
-   the title and the teaser intro. Parameters: node, view_type. *}
+   the title and the teaser intro. The header is a div: a link names itself from its text, and a header element
+   in it would leave the link without a name. Parameters: node, view_type. *}
 {def $tl_dm = $node.data_map}
 <a href={$node.url_alias|ezurl}
    class="view-type view-type-{first_set( $view_type, 'tile' )|wash}"{if and( is_set( $tl_dm.teaser_image ), $tl_dm.teaser_image.has_content )} style="background-image: url( '{$tl_dm.teaser_image.content['cjw_i770_16-9'].url|ezroot( 'no' )}' );"{/if}>
 
     <div class="tile-feature">
-        <header class="article-header">
+        <div class="article-header">
 
             {if and( is_set( $tl_dm.title ), $tl_dm.title.has_content )}
                 <div class="tile-title">
@@ -19,7 +20,7 @@
                 </div>
             {/if}
 
-        </header>
+        </div>
     </div>
 </a>
 {undef $tl_dm}

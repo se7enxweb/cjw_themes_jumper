@@ -12,4 +12,6 @@
                        'nglayouts.js',
                        'nglayouts-standard.js',
                        'cjw_jumper_page.js',
-                       'cjw_gallery_fixed.js' ), 'text/javascript', '', 'utf-8', 1 )}
+                       'cjw_gallery_fixed.js',
+                       'exp-offcanvas-a11y.js',
+                       'exp-searchbox.js' ), 'text/javascript', '', 'utf-8', 1 )}

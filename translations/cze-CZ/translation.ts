@@ -4,6 +4,14 @@
 <context>
     <name>design/starter/pagelayout</name>
     <message>
+        <source>opens in a new window</source>
+        <translation>otevře se v novém okně</translation>
+    </message>
+    <message>
+        <source>Skip to content</source>
+        <translation>Přeskočit na obsah</translation>
+    </message>
+    <message>
         <source>Open the menu containing all topics</source>
         <translation>Otevřít nabídku se všemi tématy</translation>
     </message>
@@ -50,6 +58,14 @@
     <message>
         <source>Change language</source>
         <translation>Změnit jazyk</translation>
+    </message>
+    <message>
+        <source>You are here</source>
+        <translation>Nacházíte se zde</translation>
+    </message>
+    <message>
+        <source>current language</source>
+        <translation>aktuální jazyk</translation>
     </message>
 </context>
 <context>
@@ -165,10 +181,6 @@
         <translation>Odeslat formulář</translation>
     </message>
     <message>
-        <source>Required fields</source>
-        <translation>Povinná pole</translation>
-    </message>
-    <message>
         <source>Thank you for your feedback.</source>
         <translation>Děkujeme za vaši zpětnou vazbu.</translation>
     </message>
@@ -179,6 +191,14 @@
     <message>
         <source>Enter a valid value</source>
         <translation>Zadejte platnou hodnotu</translation>
+    </message>
+    <message>
+        <source>Fields marked * are required.</source>
+        <translation>Pole označená * jsou povinná.</translation>
+    </message>
+    <message>
+        <source>Please correct the following entries:</source>
+        <translation>Opravte prosím následující údaje:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -269,6 +289,18 @@
 </context>
 <context>
     <name>design/starter/search</name>
+    <message>
+        <source>Search for &quot;%searchText&quot;</source>
+        <translation>Hledání „%searchText“</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Typ:</translation>
+    </message>
+    <message>
+        <source>Last updated:</source>
+        <translation>Naposledy změněno:</translation>
+    </message>
     <message>
         <source>Search</source>
         <translation>Hledat</translation>
@@ -569,6 +601,100 @@
     <message>
         <source>Read more</source>
         <translation>Číst dál</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/gallery</name>
+    <message>
+        <source>Previous item</source>
+        <translation>Předchozí položka</translation>
+    </message>
+    <message>
+        <source>Next item</source>
+        <translation>Další položka</translation>
+    </message>
+    <message>
+        <source>Previous items</source>
+        <translation>Předchozí položky</translation>
+    </message>
+    <message>
+        <source>Next items</source>
+        <translation>Další položky</translation>
+    </message>
+    <message>
+        <source>Previous image</source>
+        <translation>Předchozí obrázek</translation>
+    </message>
+    <message>
+        <source>Next image</source>
+        <translation>Další obrázek</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name</source>
+        <translation>%current z %total: %name</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name, video</source>
+        <translation>%current z %total: %name, video</translation>
+    </message>
+    <message>
+        <source>Go to page %number</source>
+        <translation>Přejít na stránku %number</translation>
+    </message>
+    <message>
+        <source>Larger view</source>
+        <translation>Větší zobrazení</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Přiblížit</translation>
+    </message>
+    <message>
+        <source>Start slideshow</source>
+        <translation>Spustit prezentaci</translation>
+    </message>
+    <message>
+        <source>Pause slideshow</source>
+        <translation>Pozastavit prezentaci</translation>
+    </message>
+    <message>
+        <source>Thumbnails</source>
+        <translation>Náhledy</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/pager</name>
+    <message>
+        <source>Page %current of %total</source>
+        <translation>Stránka %current z %total</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Stránky</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Předchozí</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Další</translation>
+    </message>
+    <message>
+        <source>First page</source>
+        <translation>První stránka</translation>
+    </message>
+    <message>
+        <source>Last page</source>
+        <translation>Poslední stránka</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>z %total</translation>
     </message>
 </context>
 </TS>

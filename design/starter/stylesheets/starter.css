@@ -13,7 +13,7 @@
    - the coloured tiles behind their white titles (v2: the colours at 85 % over white, 1.9 to 4.0:1); the
      selectors are v2's own, in its order, so the same tile gets the same colour family
    - the orange of the links in rich text on white (#fd7e14: 2.6:1) */
-footer { background-color: #5a7994; }
+footer .site-bottom { background-color: #5a7994; }
 .nested-row > .col-tile:nth-of-type(1n) .view-type-tile { background-color: #ad6156; }
 .nested-row > .col-tile:nth-of-type(2n) .view-type-tile { background-color: #5c7992; }
 .nested-row > .col-tile:nth-of-type(3n) .view-type-tile { background-color: #8f732f; }
@@ -255,10 +255,10 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
 /* The sushi bar shows its previous and next buttons only while the pointer is over it, the disabled one faint as
    before (app.css); a touch screen shows them after a tap on the row. A clicked button keeps the focus, so only a
    focus moved there by the keyboard (:focus-visible) shows them too; it has a rule of its own, which a browser
-   without :has() drops. Phones and tablets held upright (portrait, up to 1024px wide) swipe the row and show no
+   without :has() drops. The hidden buttons are only transparent, so the Tab key still reaches them. Phones and tablets held upright (portrait, up to 1024px wide) swipe the row and show no
    buttons at all. */
 .sushi-swiper > .swiper-button-prev,
-.sushi-swiper > .swiper-button-next { opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.sushi-swiper > .swiper-button-next { opacity: 0; transition: opacity .2s; }
 .sushi-swiper:hover > .swiper-button-prev,
 .sushi-swiper:hover > .swiper-button-next { opacity: 1; visibility: visible; }
 .sushi-swiper:hover > .swiper-button-disabled { opacity: .35; }
@@ -350,17 +350,11 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
   }
 }
 .gallery-fixed-width {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-cols-xl), minmax(0, 1fr));
   gap: var(--gallery-gap);
   width: 100%;
-  align-items: flex-start;
-}
-.gallery-fixed-width__column {
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-  flex-direction: column;
-  gap: var(--gallery-gap);
+  align-items: start;
 }
 .gallery-fixed-width__item {
   display: block;
@@ -381,3 +375,190 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
 .breadcrumb-wrapper ul .breadcrumb-item + .breadcrumb-item:before { padding-right: .3rem; }
 
 .thumb-swiper .gallery-thumbs .swiper-slide .view-type { aspect-ratio: 4 / 3; }
+
+.skip-link { position: absolute; top: -10rem; left: 1rem; z-index: 100000; padding: .75rem 1.25rem; background-color: #062845; color: #fff; font-weight: 700; }
+.skip-link:focus, .skip-link:focus-visible { top: 1rem; color: #fff; }
+:focus-visible { outline: 3px solid #062845 !important; outline-offset: 3px !important; border-radius: 2px; }
+:is(.site-bottom, .view-type-tile, .view-type-teaser_bg_matrix.chess, .head-image-slider, .related-multimedia .swiper-navigation, .glightbox-container) :focus-visible { outline-color: #fff !important; }
+.glightbox-container .gbtn:focus-visible { outline-offset: -3px !important; }
+.site-header .site-logo:focus-visible { box-shadow: 0 0 0 9px #fff; }
+.swiper-pagination-bullet:focus-visible { opacity: 1; border-radius: 50%; outline: none !important; position: relative; }
+.swiper-pagination-bullet:focus-visible::after { content: ""; position: absolute; inset: -3px; outline: 3px solid #062845; border-radius: 2px; }
+.slider-dots button:focus-visible { border-radius: 4px; }
+.swiper-pagination-bullet:not(.swiper-pagination-bullet-active):is(:hover, :focus-visible) { background: #6a7e8f; opacity: 1; }
+.slider-dots .slider-dot:not(.slider-dot-active) button:is(:hover, :focus-visible)::before { color: #6a7e8f; opacity: 1; }
+#main:focus-visible, #main-content:focus-visible { outline: none !important; }
+
+.sushi-swiper .swiper-pagination-bullet { width: 12px; height: 12px; margin: 0 7px !important; }
+
+.view-type-teaser_bg_matrix.chess { background-color: #757575; }
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_matrix .row div:nth-of-type(1n) > .view-type-teaser_bg_matrix.chess,
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_white .row div:nth-of-type(1n) > .view-type-teaser_bg_matrix.chess { background-color: #757575; }
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_matrix .row div:nth-of-type(2n) > .view-type-teaser_bg_matrix.chess,
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_white .row div:nth-of-type(2n) > .view-type-teaser_bg_matrix.chess { background-color: #6f7481; }
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_matrix .row div:nth-of-type(3n) > .view-type-teaser_bg_matrix.chess,
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_white .row div:nth-of-type(3n) > .view-type-teaser_bg_matrix.chess { background-color: #757575; }
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_matrix .row div:nth-of-type(4n) > .view-type-teaser_bg_matrix.chess,
+.ngl-list.ngl-vt-grid.item-view-teaser_bg_white .row div:nth-of-type(4n) > .view-type-teaser_bg_matrix.chess { background-color: #657b52; }
+.view-type-teaser_bg_matrix.chess .ezxmltext-field p a:not(.btn) { color: #fff; text-decoration: underline; }
+.article-content-text .short { color: #6c6c6c; }
+.base-navigation .navbar-nav .nav-link { padding-left: 10px !important; padding-right: 10px !important; margin-left: -10px; margin-right: -10px; border-radius: 8px; }
+.base-navigation .navbar-nav .nav-link:focus-visible { outline-offset: -3px !important; }
+:is(.nav-link, .btn, .page-link, .form-control, .custom-select, .form-select, .form-check-input):focus-visible { box-shadow: none; }
+.slider-prev:focus-visible, .slider-next:focus-visible { outline-offset: -3px !important; outline-color: #fff !important; }
+.carousel .slider-prev:focus-visible, .carousel .slider-next:focus-visible { box-shadow: inset 0 0 0 6px #062845; }
+.slider-prev.slider-disabled, .slider-next.slider-disabled { opacity: .35; cursor: default; }
+.view-type-gallery_grid a:focus-visible { outline: none !important; }
+.view-type-gallery_grid a:focus-visible::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 0 3px #062845, inset 0 0 0 6px #fff; border-radius: 2px; }
+.base-navigation .offcanvas-toggle-container .nav-link { padding-top: 10px !important; padding-bottom: 10px !important; margin-top: 7px; margin-bottom: -2px; }
+.base-navigation .navbar .nav-item.offcanvas-toggle-container img { display: block; margin-top: 0; }
+.base-navigation .offcanvas-toggle-container .nav-text { display: none; }
+.offcanvas-collapse .navbar-header a:focus-visible { position: relative; z-index: 2; }
+.offcanvas-collapse .navbar-nav.cjw-nav-offcanvas-top { padding-top: 0; }
+.offcanvas-collapse .navbar-header { padding: 1rem 1.875rem; }
+.offcanvas-collapse .navbar-header .navbar-toggler { align-self: center; }
+.offcanvas-collapse .navbar-header .navbar-brand img { display: block; }
+
+article.view-type:has(.card-link) { position: relative; }
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+article.view-type:has(.card-link) :is(a:not(.card-link), button, input, select, textarea) { position: relative; z-index: 2; }
+.card-link:focus-visible { outline: none !important; }
+.card-link:focus-visible::after { outline: 3px solid #062845; outline-offset: 3px; border-radius: 2px; }
+.vl2:focus-within .image-16by9:before { opacity: .75; }
+.vl2:focus-within .image-16by9 img { transform: scale(1.08); }
+.sushi-swiper .swiper-slide { overflow: visible; }
+.ngl-vt-sushi_bar .sushi-swiper { padding-top: 6px; padding-left: 6px; padding-right: 6px; margin-top: -6px; margin-left: -6px; margin-right: -6px; }
+.ngl-vt-sushi_bar .sushi-swiper:not(:has(> .swiper-pagination)) { padding-bottom: 6px; margin-bottom: -6px; }
+.ngl-vt-sushi_bar .sushi-swiper > .swiper-button-prev { margin-left: 6px; }
+.ngl-vt-sushi_bar .sushi-swiper > .swiper-button-next { margin-right: 6px; }
+.sushi-swiper .swiper-slide .ezxmltext-field a { display: inline; }
+article.view-type:has(.card-link) .article-content { position: static; }
+.vl2:has(.card-link) { display: grid; }
+.vl2:has(.card-link) > * { grid-area: 1 / 1; }
+.vl2:has(.card-link) > .article-header { position: static; align-self: end; margin: 0 2rem 1.75rem; }
+@media (max-width: 1199.98px) { .vl2:has(.card-link) > .article-header { margin: 0 1.5rem 1.25rem; } }
+@media (max-width: 767.98px) { .vl2:has(.card-link) > .article-header { margin: 0 1.25rem 1rem; } }
+:is(.ngl-vt-carousel, .ngl-vt-slider) .swiper-slide a[href] { position: relative; display: block; }
+:is(.ngl-vt-carousel, .ngl-vt-slider) .swiper-slide a[href]:focus-visible { outline: none !important; }
+:is(.ngl-vt-carousel, .ngl-vt-slider) .swiper-slide a[href]:focus-visible::before { content: ""; position: absolute; inset: 0; z-index: 1; box-shadow: inset 0 0 0 3px #062845, inset 0 0 0 6px #fff; border-radius: 2px; pointer-events: none; }
+.ngl-vt-sushi_bar .sushi-swiper .swiper-slide { height: auto; display: flex; flex-direction: column; }
+.ngl-vt-sushi_bar .sushi-swiper .swiper-slide > article.view-type { flex: 1 1 auto; }
+.sushi-swiper .swiper-slide .collapse:not(.show) { display: none; }
+figure a[href]:has(> img) { display: inline-block; vertical-align: top; }
+figure a[href]:has(> img) > img { display: block; }
+.vl4 .card-link::after { left: 1rem; right: 1rem; }
+.sushi-swiper .swiper-slide .vl4 .card-link::after { left: 0; right: 0; }
+.ngl-vt-grid .row > [class*="col-"]:has(> article.view-type .card-link) { display: flex; flex-direction: column; }
+.ngl-vt-grid .row > [class*="col-"] > article.view-type:has(.card-link) { flex: 1 1 auto; }
+
+/* The search box of the base navigation, after the top links (JAC: header-searchbox): a magnifier button and the form
+   it opens below it, at the right edge of the bar */
+.header-searchbox { position: relative; margin-right: .5rem; }
+.header-searchbox-toggle { display: block; padding: .5rem 1rem; border: 0; border-radius: 8px; background: transparent; color: #062845; font-size: 1.063rem; cursor: pointer; }
+.header-searchbox-form { position: absolute; top: 100%; right: 0; z-index: 1030; display: flex; min-width: 16rem; margin-top: .5rem; padding: .75rem; background-color: #fff; box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .15); }
+.header-searchbox-form[hidden] { display: none; }
+.form-control, .form-control:focus, .custom-select { border-color: #767676; }
+.header-searchbox-form .form-control, .full-search-header .form-control { border: 1px solid #767676; }
+.header-searchbox-form .btn { flex-shrink: 0; margin-left: .5rem; }
+/* A search hit and an event are cards as well: their columns do not hold the title link's area, the hit does */
+.vl7:has(.card-link) .row > [class*="col-"],
+.view-type-event:has(.card-link) .row > .article-content { position: static; }
+/* The event image is no longer a link, which gave the image column its height (JAC: .image a, padding-bottom 102%) */
+.col-event .view-type-event .article-image .image::before { content: ""; display: block; padding-bottom: 102%; }
+.col-event .view-type-event .article-image .image img { top: 0; left: 0; }
+/* A lightbox link around a whole figure is a block, so its focus outline runs around the image */
+a[data-fancybox]:has(> figure) { display: block; }
+
+/* The language selector of the base navigation, after the search box (JAC: language-selector): a button with the
+   current language and the list of all languages it opens below it */
+.language-selector { position: relative; margin-right: .5rem; }
+.language-selector-toggle { display: block; padding: .5rem 1rem; border: 0; border-radius: 8px; background: transparent; color: #062845; font-size: 1.063rem; cursor: pointer; white-space: nowrap; }
+.language-selector-menu { position: absolute; top: 100%; right: 0; z-index: 1030; min-width: 10rem; margin: .5rem 0 0; padding: .5rem 0; list-style: none; background-color: #fff; box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .15); }
+.language-selector-menu[hidden] { display: none; }
+.language-selector-menu .nav-link { display: block; padding: .5rem 1rem; color: #062845; font-size: 1.063rem; text-decoration: none; }
+.language-selector-menu .is-current { font-weight: 700; }
+.header-searchbox:has(+ .language-selector) { margin-right: 0; }
+@media (max-width: 575.98px) {
+  .base-navigation .navbar:has(.language-selector) { flex-wrap: nowrap; }
+  .base-navigation .navbar:has(.language-selector) .nav-item { padding: 0 .75rem; }
+  .header-searchbox-toggle, .language-selector-toggle { padding: .5rem .625rem; }
+  .header-searchbox, .language-selector { margin-right: .25rem; }
+}
+
+/* Headings: a teaser in a list is an h2 that keeps the look of the h1 it was (h1.title); the search result message is
+   the search page's h1 with the look of the h2 it was */
+h2.title-h1 { margin-bottom: 1rem; font-weight: 400; font-size: 1.875rem; color: #062845; }
+h2.title-h1 small { display: block; margin-top: .5rem; font-size: 1.125rem; }
+.full-search-header .result-message h1 { margin: 0; font-size: 1.75rem; }
+/* The full view of a gallery: its images align with the title and the text below, which keeps a gap to them */
+.view-type-full.ng-gallery .related-multimedia.swiper-container { margin-left: 0; margin-right: 0; }
+.view-type-full.ng-gallery .full-article-body { margin-top: 1rem; }
+
+/* The tooltips of the base navigation (menu toggle, logo, search, language selector): the label below the control,
+   shown on hover and on keyboard focus, not while its panel is open. Screen readers skip it (aria-hidden), they
+   have the control's name already. The pointer can move onto it (the ::before bridges the gap), Esc hides it
+   (tooltip-dismissed, set by exp-searchbox.js). */
+.base-navigation .has-tooltip { position: relative; }
+.base-navigation .nav-tooltip { position: absolute; top: 100%; left: 0; z-index: 1040; margin-top: .5rem; padding: .375rem .625rem; border-radius: 4px; background-color: #062845; color: #fff; font-size: .875rem; font-weight: 400; line-height: 1.3; letter-spacing: normal; text-transform: none; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .15s; }
+.base-navigation .nav-tooltip::before { content: ""; position: absolute; left: 0; right: 0; top: -.5rem; height: .5rem; }
+.header-searchbox .nav-tooltip, .language-selector .nav-tooltip { left: auto; right: 0; }
+.base-navigation .has-tooltip:hover .nav-tooltip,
+.base-navigation .has-tooltip:focus-visible .nav-tooltip { opacity: 1; visibility: visible; transition-delay: .3s; }
+.base-navigation .has-tooltip:focus-visible .nav-tooltip { transition-delay: 0s; }
+.base-navigation .has-tooltip[aria-expanded="true"] .nav-tooltip,
+.base-navigation .has-tooltip.tooltip-dismissed .nav-tooltip { opacity: 0; visibility: hidden; }
+@media (hover: none) { .base-navigation .has-tooltip:hover .nav-tooltip { opacity: 0; visibility: hidden; } }
+
+/* The header text sits on any image the editors choose: a dark blue plate keeps its contrast on light images too */
+.site-header .background-container .header-text { padding: .25rem .875rem; border-radius: 4px; background-color: rgba(6, 40, 69, .85); line-height: 1.3; }
+
+/* The banner: title and short description on a dark blue plate, so they keep their contrast on any image; the
+   title is a heading like in the other teaser views */
+.banner .article-content { left: 50%; width: auto; max-width: calc(100% - 2rem); padding: .75rem 1.5rem; border-radius: 4px; background-color: rgba(6, 40, 69, .85); transform: translateX(-50%); }
+.banner .article-content .article-header .title { margin: 0; color: #fff; font-weight: 400; line-height: 1.2; }
+.banner .article-content .short p { margin-bottom: 0; }
+
+/* The chess teaser as a card: the title link in the colour of the title */
+.view-type-teaser_bg_matrix.chess .card-link, .view-type-teaser_bg_white.chess .card-link { color: inherit; }
+/* "more" is underlined in its own colour when the card is hovered or has the keyboard focus */
+:is(.view-type-teaser_bg_matrix, .view-type-teaser_bg_white).chess:is(:hover, :focus-within) .btn-more { text-decoration: underline; text-underline-offset: .2em; }
+
+/* The separator of the breadcrumb is decoration: screen readers skip it (empty alternative text of the content) */
+.breadcrumb-wrapper ul .breadcrumb-item + .breadcrumb-item::before { content: ">"; content: ">" / ""; }
+
+/* The footer links break inside a long word (hyphenated where the language allows) instead of running out of a
+   narrow screen */
+footer .nav a { overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
+footer .nav { max-width: 100%; }
+
+/* Feedback forms: the hint on required fields, the error summary above the form, the message below a field that
+   did not validate and its border */
+.form-required-hint, .full-form-response p.form-required-hint { margin-bottom: 1rem; font-size: 1rem; }
+.form-error-summary { text-align: left; margin-bottom: 1.5rem; padding: 1rem 1.25rem; border: 2px solid #b00020; border-radius: 4px; }
+.form-error-summary p, .full-form-response .form-error-summary p { margin-bottom: .5rem; font-size: 1.125rem; font-weight: 700; color: #b00020; }
+.form-error-summary ul { margin-bottom: 0; }
+.form-error-summary a { color: #b00020; text-decoration: underline; }
+.form-error, .full-form-response p.form-error { margin: .25rem 0 0; color: #b00020; font-size: .938rem; }
+.error-input .form-control { border-color: #b00020; }
+.error-input .form-check-input { outline: 2px solid #b00020; outline-offset: 1px; }
+
+/* The page's footer element (footer.page-footer) holds the pre-footer and the footer bar; v2's look of its footer
+   element moves to the footer bar (div.site-bottom) */
+footer.page-footer { border-top: 0; background-color: transparent; padding: 0; margin-top: 0; }
+footer .site-bottom { border-top: 1.5rem solid #b9cdde; padding: 1rem 0 6rem; margin-top: 1rem; }
+
+/* A linked banner: its link covers the whole plate; the plate shows the focus as a white ring inside its edge, on
+   the dark blue whatever the image, and underlines the title on hover */
+.banner .article-content .banner-link { color: inherit; }
+.banner .article-content .banner-link::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 4px; }
+.banner .article-content .banner-link:focus-visible { outline: none !important; }
+.banner .article-content:has(.banner-link:focus-visible) { outline: 3px solid #fff; outline-offset: -7px; }
+.banner .article-content:hover .banner-link { text-decoration: underline; text-underline-offset: .15em; }
+
+/* The name of an image in a line view is a paragraph in the heading's look (content/views/line.tpl): the weight v2
+   gives the heading of these views */
+:is(.view-type-line, .view-type-line_h, .view-type-line_h_il, .view-type-line_h_x, .view-type-line_il, .view-type-line_x) .article-content p.title.h2 { font-weight: 400; }
+
+/* What Swiper announces to screen readers after a click on an arrow (.swiper-notification) stays hidden on the screen
+   also in the frame of the header, the gallery slider and the carousel, which is no .swiper-container */
+.slider-frame > .swiper-notification { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

@@ -1,7 +1,8 @@
 {* Head: title and meta tags. v2: themes/app/page_head.html.twig (title and meta part).
    Title as v2 builds it: a content page has the title of its metadata field when one is set, else
    "<name> - <site name>"; an error page "<error title> - <site name>" (the titles of v2's error pages, in the
-   words of design/starter/error); any other module page the site name alone. The site name is $pl_site_name
+   words of design/starter/error); the search page "<search and page> - <site name>" (pl_search_title, set by
+   content/search.tpl); any other module page the site name alone. The site name is $pl_site_name
    (the site info's site_name, else [SiteSettings] SiteName).
    The Google site verification and kjkey metas of v2 are JAC's own accounts and are not carried (plan D-10). *}
 {def $mt_title = $pl_site_name
@@ -25,6 +26,8 @@
     {/if}
     {set $mt_title = concat( $mt_error_title, ' - ', $pl_site_name )}
     {undef $mt_error $mt_error_title}
+{elseif and( is_set( $pl_search_title ), $pl_search_title|ne( '' ) )}
+    {set $mt_title = concat( $pl_search_title, ' - ', $pl_site_name )}
 {/if}
 <title>{$mt_title|wash}</title>
 

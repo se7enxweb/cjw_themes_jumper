@@ -63,11 +63,13 @@ Limit=100
 Logo=logos/small.png
 
 [Breadcrumb]
-# Classes that appear in the breadcrumb (v2: breadcrumb.content_type_id).
+# Classes that appear in the breadcrumb (v2: breadcrumb.content_type_id, plus
+# ng_gallery, so a gallery's full view names its page too).
 ClassIdentifiers[]
 ClassIdentifiers[]=ng_landing_page
 ClassIdentifiers[]=ng_article
 ClassIdentifiers[]=ng_category
+ClassIdentifiers[]=ng_gallery
 ClassIdentifiers[]=cjw_feedback_form
 # Characters of the last item before it is shortened (v2: truncate(15)).
 LastItemLength=15

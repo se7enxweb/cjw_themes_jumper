@@ -6,7 +6,7 @@
 {$content}
 <div class="cjw-clear cjw-clear-line"></div>
 </div>
-<div class="control">
+<div class="control" role="button" tabindex="0" aria-expanded="false">
 <span class="text-is-closed">{first_set( $Name, '' )|wash}</span><span class="text-is-opened">{first_set( $Name, '' )|wash}</span>
 </div>
 </div>

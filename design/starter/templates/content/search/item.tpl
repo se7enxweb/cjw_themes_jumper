@@ -1,13 +1,14 @@
 {* One search hit (v2: themes/app/content/search.html.twig, view type "search"). Parameter: node.
    The image is the lazy one of v2 (the cjw_i30 placeholder, cjw_i320 in data-src, loaded by the design's script).
-   "Type:" and "Last updated:" stay English, as v2 shows them; the type is v2's content type name, translated in
-   context design/starter/classes. The date is written with English month names, as v2 does. *}
+   The hit is a card: the title link covers the whole hit, the image is not linked and has the editor's alternative
+   text only.
+   "Type:" and "Last updated:" are translated (context design/starter/search); the type is v2's content type name,
+   translated in context design/starter/classes. The date is written in the format of the site's locale. *}
 {def $si_obj = $node.object
      $si_map = $node.data_map
      $si_url = $node.url_alias|ezurl( 'no' )
      $si_title = $node.name
      $si_image = false()
-     $si_months = array( 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' )
      $si_types = hash( 'ng_article', 'Article', 'ng_news', 'News', 'ng_banner', 'Banner', 'ng_landing_page', 'Landing page',
                        'ng_gallery', 'Gallery', 'ng_container', 'Container', 'ng_shortcut', 'Shortcut', 'ng_htmlbox', 'HTML box',
                        'ng_category', 'Category', 'file', 'File', 'image', 'Image', 'ng_video', 'Video', 'ng_audio', 'Audio',
@@ -28,21 +29,19 @@
             <div class="article-content">
                 {if $si_image}
             <figure class="image">
-            <a href="{$si_url|wash}"
-                                                                                aria-label="{$si_title|wash}"
-            ><img
+            <img
                                             src="{$si_image.content['cjw_i30'].url|ezroot( 'no' )|wash}"
                 data-src="{$si_image.content['cjw_i320'].url|ezroot( 'no' )|wash}"
-                                                            alt="{cond( first_set( $si_image.content.alternative_text, '' )|ne( '' ), $si_image.content.alternative_text, $si_title )|wash}"
-            class="ezimage-field" /></a>
+                                                            alt="{first_set( $si_image.content.alternative_text, '' )|wash}"
+            class="ezimage-field" />
         </figure>
                 {/if}
 
                 <div class="article-content-text">
                     <header class="article-header">
-                        <h2 class="title"><a href="{$si_url|wash}">{$si_title|wash}</a></h2>
+                        <h2 class="title"><a class="card-link" href="{$si_url|wash}">{$si_title|wash}</a></h2>
                         <div class="info">
-                            <time>Last updated: {$si_months[$si_mod|datetime( 'custom', '%n' )|dec]} {$si_mod|datetime( 'custom', '%j%S, %Y %H:%i' )}</time>
+                            <time datetime="{$si_mod|datetime( 'custom', '%Y-%m-%dT%H:%i' )}">{'Last updated:'|i18n( 'design/starter/search' )} {$si_mod|l10n( 'shortdate' )} {$si_mod|l10n( 'shorttime' )}</time>
                         </div>
                     </header>
                     <div class="short">
@@ -60,9 +59,7 @@
         <div class="col-12 col-lg-3">
             <div class="additional-info">
                 <div class="type">
-                    <label>
-                        Type:
-                    </label>
+                    <span class="type-label">{'Type:'|i18n( 'design/starter/search' )}</span>
                     {first_set( $si_types[$node.class_identifier], $node.class_name )|i18n( 'design/starter/classes' )|wash}
                 </div>
 
@@ -70,4 +67,4 @@
         </div>
     </div>
 </article>
-{undef $si_obj $si_map $si_url $si_title $si_image $si_months $si_types $si_mod}
+{undef $si_obj $si_map $si_url $si_title $si_image $si_types $si_mod}

@@ -14,21 +14,21 @@
     <div class="row">
 
             <header class="article-header-md">
-                <h1 class="title">
+                <h2 class="title title-h1">
                     {include uri='design:content/item_parts/title.tpl' it_node=$node}
                     {if and( is_set( $c46_dm.sub_title ), $c46_dm.sub_title.has_content )}
                         <small>
                             {$c46_dm.sub_title.content|wash}
                         </small>
                     {/if}
-                </h1>
+                </h2>
             </header>
             <div class="col-12 col-sm-12 col-md-12 col-lg-4dot8 image-left">
                 {if $c46_nobody}
                     {include uri='design:content/item_parts/image.tpl' ip_node=$node ip_alias=$c46_alias}
                 {elseif and( is_set( $c46_dm.image ), $c46_dm.image.has_content )}
                     <a href="{$c46_dm.image.content['cjw_i1200'].url|ezroot( 'no' )}"
-                       data-fancybox="{$c46_vt|wash}" alt="{$c46_dm.image.content.alternative_text|wash}">
+                       data-fancybox="{$c46_vt|wash}" aria-label="{'Open larger view: %alt'|i18n( 'design/starter/gallery', '', hash( '%alt', cond( $c46_dm.image.content.alternative_text|ne( '' ), $c46_dm.image.content.alternative_text, $node.name ) ) )|wash}">
                         {include uri='design:content/item_parts/image.tpl' ip_node=$node ip_alias='cjw_i770'}
                     </a>
                 {/if}
@@ -36,14 +36,14 @@
 
         <div class="col-12 col-sm-12 col-md-12 col-lg-7dot2 article-content">
             <header class="article-header">
-                <h1 class="title">
+                <h2 class="title title-h1">
                     {include uri='design:content/item_parts/title.tpl' it_node=$node}
                     {if and( is_set( $c46_dm.sub_title ), $c46_dm.sub_title.has_content )}
                         <small>
                             {$c46_dm.sub_title.content|wash}
                         </small>
                     {/if}
-                </h1>
+                </h2>
             </header>
 
             <div class="short">

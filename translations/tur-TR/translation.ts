@@ -4,6 +4,14 @@
 <context>
     <name>design/starter/pagelayout</name>
     <message>
+        <source>opens in a new window</source>
+        <translation>yeni pencerede açılır</translation>
+    </message>
+    <message>
+        <source>Skip to content</source>
+        <translation>İçeriğe atla</translation>
+    </message>
+    <message>
         <source>Open the menu containing all topics</source>
         <translation>Tüm konuları içeren menüyü aç</translation>
     </message>
@@ -50,6 +58,14 @@
     <message>
         <source>Change language</source>
         <translation>Dili değiştir</translation>
+    </message>
+    <message>
+        <source>You are here</source>
+        <translation>Buradasınız</translation>
+    </message>
+    <message>
+        <source>current language</source>
+        <translation>geçerli dil</translation>
     </message>
 </context>
 <context>
@@ -165,10 +181,6 @@
         <translation>Formu gönder</translation>
     </message>
     <message>
-        <source>Required fields</source>
-        <translation>Zorunlu alanlar</translation>
-    </message>
-    <message>
         <source>Thank you for your feedback.</source>
         <translation>Geri bildiriminiz için teşekkürler.</translation>
     </message>
@@ -179,6 +191,14 @@
     <message>
         <source>Enter a valid value</source>
         <translation>Geçerli bir değer girin</translation>
+    </message>
+    <message>
+        <source>Fields marked * are required.</source>
+        <translation>* ile işaretli alanlar zorunludur.</translation>
+    </message>
+    <message>
+        <source>Please correct the following entries:</source>
+        <translation>Lütfen aşağıdaki alanları düzeltin:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -269,6 +289,18 @@
 </context>
 <context>
     <name>design/starter/search</name>
+    <message>
+        <source>Search for &quot;%searchText&quot;</source>
+        <translation>&quot;%searchText&quot; araması</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Tür:</translation>
+    </message>
+    <message>
+        <source>Last updated:</source>
+        <translation>Son güncelleme:</translation>
+    </message>
     <message>
         <source>Search</source>
         <translation>Ara</translation>
@@ -569,6 +601,100 @@
     <message>
         <source>Read more</source>
         <translation>Devamını oku</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/gallery</name>
+    <message>
+        <source>Previous item</source>
+        <translation>Önceki öğe</translation>
+    </message>
+    <message>
+        <source>Next item</source>
+        <translation>Sonraki öğe</translation>
+    </message>
+    <message>
+        <source>Previous items</source>
+        <translation>Önceki öğeler</translation>
+    </message>
+    <message>
+        <source>Next items</source>
+        <translation>Sonraki öğeler</translation>
+    </message>
+    <message>
+        <source>Previous image</source>
+        <translation>Önceki görsel</translation>
+    </message>
+    <message>
+        <source>Next image</source>
+        <translation>Sonraki görsel</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name</source>
+        <translation>%current / %total: %name</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name, video</source>
+        <translation>%current / %total: %name, video</translation>
+    </message>
+    <message>
+        <source>Go to page %number</source>
+        <translation>%number. sayfaya git</translation>
+    </message>
+    <message>
+        <source>Larger view</source>
+        <translation>Büyük görünüm</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Yakınlaştır</translation>
+    </message>
+    <message>
+        <source>Start slideshow</source>
+        <translation>Slayt gösterisini başlat</translation>
+    </message>
+    <message>
+        <source>Pause slideshow</source>
+        <translation>Slayt gösterisini duraklat</translation>
+    </message>
+    <message>
+        <source>Thumbnails</source>
+        <translation>Küçük resimler</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/pager</name>
+    <message>
+        <source>Page %current of %total</source>
+        <translation>Sayfa %current / %total</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Sayfalar</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Önceki</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Sonraki</translation>
+    </message>
+    <message>
+        <source>First page</source>
+        <translation>İlk sayfa</translation>
+    </message>
+    <message>
+        <source>Last page</source>
+        <translation>Son sayfa</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>/ %total</translation>
     </message>
 </context>
 </TS>

@@ -2,7 +2,10 @@
    includeChildren and the content types image + ng_video, template common/parts/related_multimedia.html.twig).
    The items, in v2's order: the node itself, its image and ng_video children, then the objects of its
    related_multimedia field (a gallery stands for its image and ng_video children).
-   More than one item draws a swiper slider, except two items of which the first has no image.
+   More than one item draws a swiper slider, except two items of which the first has no image. Its navigation
+   comes before the slides, so Tab leads from the arrows to the slide shown; a screen reader hears which slide a
+   change shows (data-label-slide, data-label-video). The arrows are named for an item, not an image, as the slides
+   are videos too (data-label-previous, data-label-next, read by the slider script of app.js).
    Input: rm_node, the node of the full view. *}
 {def $rm_items = array( $rm_node )
      $rm_children = fetch( 'content', 'list', hash( 'parent_node_id', $rm_node.node_id,
@@ -33,7 +36,13 @@
     {set $rm_slider = false()}
 {/if}
 {if $rm_slider}
-        <div class="related-multimedia swiper-container">
+        <div class="related-multimedia swiper-container" data-label-slide="{'%current of %total: %name'|i18n( 'design/starter/gallery' )|wash}" data-label-video="{'%current of %total: %name, video'|i18n( 'design/starter/gallery' )|wash}" data-label-previous="{'Previous item'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next item'|i18n( 'design/starter/gallery' )|wash}">
+            <div class="swiper-navigation">
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+            <div class="related-multimedia-status sr-only" aria-live="polite" aria-atomic="true"></div>
             <div class="swiper-wrapper">
 {else}
         <div>
@@ -42,11 +51,6 @@
 {include uri='design:content/parts/related_multimedia_item.tpl' rmi_node=$rm_item rmi_slider=$rm_slider}
 {/foreach}
 {if $rm_slider}
-            </div>
-            <div class="swiper-navigation">
-                <div class="swiper-pagination"></div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
             </div>
         </div>
 {else}

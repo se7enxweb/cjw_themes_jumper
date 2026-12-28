@@ -23,7 +23,6 @@
     {if and( $fi_lightbox, $fi_large|ne( '' ) )}
             <a
                 href="{$fi_large|ezroot( 'no' )}"
-                title="{$node.name|wash}"
                 aria-label="{'Open larger view: %alt'|i18n( 'design/starter/gallery', , hash( '%alt', $fi_alt ) )|wash}"
                 data-fancybox="{$fi_class|wash}-{$block.id|wash}"
                 {if $fi_caption|ne( '' )}data-caption="{$fi_caption|wash}"{/if}
