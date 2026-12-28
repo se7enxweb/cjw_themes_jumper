@@ -102,6 +102,7 @@ footer .navbar-nav > li > a { display: inline-block; min-height: 24px; line-heig
 .view-type-zigzag.vl9 .article-content { flex: 0 0 41.666667%; }
 .view-type-zigzag.vl9 .article-header .title { margin: 0 0 1rem; }
 .view-type-zigzag.vl9 .short + .btn { margin-top: 1rem; }
+.view-type-zigzag.vl9:is(:hover, :focus-within) .btn { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 767.98px) {
   .view-type-zigzag.vl9,
   .ngl-vt-list_zigzag .list-item:nth-child(2n) .view-type-zigzag.vl9 { flex-direction: column; align-items: stretch; }

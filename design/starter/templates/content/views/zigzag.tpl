@@ -1,6 +1,7 @@
 {* Item view "zigzag" for every class (the list view type list_zigzag; from the media design, v2 has none): the
    image on one side, title and intro on the other; starter.css mirrors every second item and stacks both below
-   768px. Parameters: node, view_type. *}
+   768px. The title link covers the whole item (card-link); "Read more" stays as its visible sign, without a link of
+   its own. Parameters: node, view_type. *}
 {def $zz_cls = $node.class_identifier|explode( '_' )|implode( '-' )
      $zz_vt = first_set( $view_type, 'zigzag' )}
 <article class="view-type view-type-{$zz_vt|wash} {$zz_cls} vl9">
@@ -16,7 +17,7 @@
             </h3>
         </header>
         {include uri='design:content/item_parts/intro.tpl' in_node=$node}
-        <a class="btn btn-primary" href={$node.url_alias|ezurl}>{'Read more'|i18n( 'design/starter/content' )}</a>
+        <span class="btn btn-primary" aria-hidden="true">{'Read more'|i18n( 'design/starter/content' )}</span>
     </div>
 
 </article>
