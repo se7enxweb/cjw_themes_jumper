@@ -5,7 +5,7 @@
 <div class="view-type view-type-{$view_type|wash} image vl3">
 {if and( is_set( $gi_dm.image ), $gi_dm.image.has_content )}
                 <a href="{$gi_dm.image.content['cjw_i1200'].url|ezroot( 'no' )}"
-           title="{$node.name|wash}" data-fancybox="{$view_type|wash}{if is_set( $block.id )}-{$block.id|wash}{/if}" alt="{$gi_dm.image.content.alternative_text|wash}">
+           data-fancybox="{$view_type|wash}{if is_set( $block.id )}-{$block.id|wash}{/if}">
                     {include uri='design:content/gallery_parts/image_field.tpl' gp_image=$gi_dm.image.content gp_alias='cjw_i770' gp_alt=$node.name}
         </a>
 {/if}

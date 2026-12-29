@@ -13,6 +13,10 @@
  * GLightbox's own buttons are replaced by fancyBox's: a counter at the top left; zoom, slideshow, thumbnails and close
  * at the top right; previous and next at the sides; the thumbnails in a panel on the right. After closing, the
  * carousel a picture came from goes to the picture shown last.
+ *
+ * The lightbox is a modal dialog named by the page ("Larger view"); its buttons carry the page's labels
+ * (data-label-* of the body, translated by the page layout), English without them. On opening, the focus goes to its
+ * close button; on closing, back to the link it was opened with, or in a carousel to the picture shown last.
  */
 import GLightbox from 'glightbox';
 
@@ -31,22 +35,46 @@ const ICONS = {
 
 // GLightbox's frame with fancyBox's buttons. GLightbox wires the ones with its classes (gclose, gprev, gnext); the
 // others are wired below.
-const LIGHTBOX_HTML = '<div id="glightbox-body" class="glightbox-container lightbox" tabindex="-1" role="dialog" aria-hidden="false">'
-    + '<div class="gloader visible"></div><div class="goverlay"></div>'
-    + '<div class="gcontainer">'
-    + '<div id="glightbox-slider" class="gslider"></div>'
-    + '<div class="lightbox-infobar" aria-live="polite"><span class="lightbox-current"></span>&nbsp;/&nbsp;<span class="lightbox-total"></span></div>'
-    + '<div class="lightbox-toolbar">'
-    + '<button type="button" class="lightbox-button lightbox-zoom gbtn" title="Zoom" aria-label="Zoom" data-taborder="4">' + ICONS.zoom + '</button>'
-    + '<button type="button" class="lightbox-button lightbox-play gbtn" title="Start slideshow" aria-label="Start slideshow" data-taborder="5">' + ICONS.play + ICONS.pause + '</button>'
-    + '<button type="button" class="lightbox-button lightbox-thumbs-toggle gbtn" title="Thumbnails" aria-label="Thumbnails" data-taborder="6">' + ICONS.thumbs + '</button>'
-    + '<button type="button" class="lightbox-button gclose gbtn" title="Close" aria-label="Close" data-taborder="3">{closeSVG}</button>'
-    + '</div>'
-    + '<button type="button" class="lightbox-arrow lightbox-arrow-prev gprev gbtn" title="Previous" aria-label="Previous" data-taborder="2"><span>{prevSVG}</span></button>'
-    + '<button type="button" class="lightbox-arrow lightbox-arrow-next gnext gbtn" title="Next" aria-label="Next" data-taborder="1"><span>{nextSVG}</span></button>'
-    // gbtn: GLightbox does not take a click in the panel for a click outside the picture, which closes it
-    + '<div class="lightbox-thumbs gbtn"><ul class="lightbox-thumbs-list"></ul></div>'
-    + '</div></div>';
+function lightboxHtml(t) {
+    const button = (classes, label, order, content) => '<button type="button" class="' + classes + ' gbtn" title="' + escapeHtml(label)
+        + '" aria-label="' + escapeHtml(label) + '" data-taborder="' + order + '">' + content + '</button>';
+    return '<div id="glightbox-body" class="glightbox-container lightbox" tabindex="-1" role="dialog" aria-modal="true" aria-label="'
+        + escapeHtml(t.dialog) + '" aria-hidden="false">'
+        + '<div class="gloader visible"></div><div class="goverlay"></div>'
+        + '<div class="gcontainer">'
+        + '<div id="glightbox-slider" class="gslider"></div>'
+        + '<div class="lightbox-infobar" aria-live="polite"><span class="lightbox-current"></span>&nbsp;/&nbsp;<span class="lightbox-total"></span></div>'
+        + '<div class="lightbox-toolbar">'
+        + button('lightbox-button lightbox-zoom', t.zoom, 4, ICONS.zoom)
+        + button('lightbox-button lightbox-play', t.play, 5, ICONS.play + ICONS.pause)
+        + button('lightbox-button lightbox-thumbs-toggle', t.thumbs, 6, ICONS.thumbs)
+        + button('lightbox-button gclose', t.close, 3, '{closeSVG}')
+        + '</div>'
+        + button('lightbox-arrow lightbox-arrow-prev gprev', t.previous, 2, '<span>{prevSVG}</span>')
+        + button('lightbox-arrow lightbox-arrow-next gnext', t.next, 1, '<span>{nextSVG}</span>')
+        // gbtn: GLightbox does not take a click in the panel for a click outside the picture, which closes it
+        + '<div class="lightbox-thumbs gbtn"><ul class="lightbox-thumbs-list"></ul></div>'
+        + '</div></div>';
+}
+
+function escapeHtml(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// The texts of the lightbox, translated by the page layout (data-label-* of the body)
+function texts() {
+    const page = document.body.dataset;
+    return {
+        dialog: page.labelLightbox || 'Larger view',
+        zoom: page.labelZoom || 'Zoom',
+        play: page.labelSlideshowStart || 'Start slideshow',
+        pause: page.labelSlideshowPause || 'Pause slideshow',
+        thumbs: page.labelThumbnails || 'Thumbnails',
+        close: page.labelClose || 'Close',
+        previous: page.labelPrevious || 'Previous',
+        next: page.labelNext || 'Next',
+    };
+}
 
 const IMAGE = /\.(jpe?g|jpe|gif|png|apng|webp|avif|svg)(\?|#|$)/i;
 
@@ -113,9 +141,10 @@ function element(link) {
 function open(link) {
     const { links, index } = group(link);
     const items = links.map(element);
+    const t = texts();
     const lightbox = GLightbox({
         elements: items,
-        lightboxHTML: LIGHTBOX_HTML,
+        lightboxHTML: lightboxHtml(t),
         loop: false,
         openEffect: 'fade',
         closeEffect: 'fade',
@@ -137,7 +166,7 @@ function open(link) {
         if (container) {
             container.classList.remove('lightbox-playing');
             const play = container.querySelector('.lightbox-play');
-            play.title = 'Start slideshow';
+            play.title = t.play;
             play.setAttribute('aria-label', play.title);
         }
     };
@@ -199,7 +228,7 @@ function open(link) {
                 return;
             }
             container.classList.add('lightbox-playing');
-            play.title = 'Pause slideshow';
+            play.title = t.pause;
             play.setAttribute('aria-label', play.title);
             timer = window.setInterval(() => {
                 if (current() >= items.length - 1) {
@@ -216,6 +245,11 @@ function open(link) {
             }
         });
         update(index);
+        window.setTimeout(() => {
+            const close = container.querySelector('.gclose');
+            close.focus();
+            close.classList.add('focused');
+        }, 0);
     });
     lightbox.on('slide_changed', ({ current: next }) => update(next.slideIndex));
     lightbox.on('close', () => {
@@ -232,6 +266,8 @@ function open(link) {
             }
             window.setTimeout(() => swiper.update(), 0);
         }
+        const back = swiper && typeof last === 'number' && links[last] ? links[last] : link;
+        window.setTimeout(() => back.focus(), 0);
         window.setTimeout(() => lightbox.destroy(), 600);
     });
     lightbox.openAt(index);

@@ -2,7 +2,10 @@
    The search runs here, not in the kernel (site.ini [SearchSettings] SearchViewHandling=template in this
    extension), so it is limited to the content tree of the siteaccess ([NodeSettings] RootNode of content.ini) and
    understands v2's addresses as well as the kernel's: the text from SearchText or v2's searchText, the page from
-   v2's page=<n> or the kernel's /(offset)/<n>. Ten hits a page, as v2. *}
+   v2's page=<n> or the kernel's /(offset)/<n>. Ten hits a page, as v2.
+   The form holds only the search field and is a search landmark; the hits follow outside it.
+   The page title names the search, and the page when there is more than one (global variable pl_search_title,
+   read by pagelayout/head/meta.tpl). *}
 {def $s_text = ''
      $s_limit = 10
      $s_page = 1
@@ -32,23 +35,29 @@
 {/if}
 {def $s_pages = $s_count|div( $s_limit )|ceil
      $s_page_url = concat( '/content/search'|ezurl( 'no' ), '?searchText=', $s_text|urlencode, '&page=' )}
-                <form action={'/content/search'|ezurl} method="get" class="form-search">
+{set-block scope=global variable=pl_search_title}{if $s_text|eq( '' )}{'Search'|i18n( 'design/starter/search' )}{else}{'Search for "%searchText"'|i18n( 'design/starter/search', '', hash( '%searchText', $s_text ) )}{if $s_pages|gt( 1 )} - {'Page %current of %total'|i18n( 'design/starter/pager', '', hash( '%current', $s_page, '%total', $s_pages ) )}{/if}{/if}{/set-block}
         <header class="full-page-header full-search-header">
             <div class="container">
                 <div class="search-inputs">
+                    <form action={'/content/search'|ezurl} method="get" class="form-search" role="search">
                     <div class="input-group">
-                        <input type="text" value="{$s_text|wash}" name="SearchText" id="Search" class="form-control" placeholder="{'Search'|i18n( 'design/starter/search' )}" />
+                        <label class="sr-only" for="Search">{'Search'|i18n( 'design/starter/search' )}</label>
+                        <input type="search" value="{$s_text|wash}" name="SearchText" id="Search" class="form-control" placeholder="{'Search'|i18n( 'design/starter/search' )}" />
                         <button type="submit" class="btn btn-dark">{'Search'|i18n( 'design/starter/search' )}</button>
                     </div>
+                    </form>
 
+                    {if $s_text|eq( '' )}
+                        <h1 class="sr-only">{'Search'|i18n( 'design/starter/search' )}</h1>
+                    {/if}
                     {if $s_text|ne( '' )}
                         {if $s_count|eq( 0 )}
                             <div class="result-message result-message-error">
-                                <h2>{'No results were found when searching for "%searchText".'|i18n( 'design/starter/search', '', hash( '%searchText', $s_text|wash ) )}</h2>
+                                <h1>{'No results were found when searching for "%searchText".'|i18n( 'design/starter/search', '', hash( '%searchText', $s_text|wash ) )}</h1>
                             </div>
                         {else}
                             <div class="result-message result-message-success">
-                                <h2>{'Search for "%searchText" returned %searchCount matches'|i18n( 'design/starter/search', '', hash( '%searchText', $s_text|wash, '%searchCount', $s_count ) )}</h2>
+                                <h1>{'Search for "%searchText" returned %searchCount matches'|i18n( 'design/starter/search', '', hash( '%searchText', $s_text|wash, '%searchCount', $s_count ) )}</h1>
                             </div>
                         {/if}
                     {/if}
@@ -84,5 +93,4 @@
                 {/if}
             </div>
         </div>
-    </form>
 {undef $s_text $s_limit $s_page $s_root $s_result $s_count $s_pages $s_page_url}

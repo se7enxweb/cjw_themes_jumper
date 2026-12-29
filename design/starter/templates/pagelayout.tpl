@@ -84,24 +84,41 @@
 {include uri='design:pagelayout/head/style.tpl'}
 {include uri='design:pagelayout/head/script.tpl'}
 </head>
-<body>
+<body data-label-previous="{'Previous image'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next image'|i18n( 'design/starter/gallery' )|wash}" data-label-page="{'Go to page %number'|i18n( 'design/starter/gallery' )|wash}" data-label-new-window="{'opens in a new window'|i18n( 'design/starter/pagelayout' )|wash}" data-label-lightbox="{'Larger view'|i18n( 'design/starter/gallery' )|wash}" data-label-zoom="{'Zoom'|i18n( 'design/starter/gallery' )|wash}" data-label-slideshow-start="{'Start slideshow'|i18n( 'design/starter/gallery' )|wash}" data-label-slideshow-pause="{'Pause slideshow'|i18n( 'design/starter/gallery' )|wash}" data-label-thumbnails="{'Thumbnails'|i18n( 'design/starter/gallery' )|wash}" data-label-close="{'Close'|i18n( 'design/starter/gallery' )|wash}">
+
+{if $pl_preview|not}<a class="skip-link" href="#{if $pl_plain}main{else}main-content{/if}">{'Skip to content'|i18n( 'design/starter/pagelayout' )|wash}</a>{/if}
 
 <div id="page"{if $pl_is_landing} class="landing"{/if}>
 {if $pl_preview}
 {$module_result.content}
 {elseif $pl_plain}
 {* v2's page layout without a layout (themes/cjw_app/pagelayout.html.twig, block layout): header, #main,
-   pre-footer and footer directly in #page, no zones and no breadcrumb *}
+   pre-footer and footer directly in #page, no zones and no breadcrumb. The header is inside the header element
+   (header.page-header), #main is the main landmark, the pre-footer and the footer are one footer element
+   (footer.page-footer), as in the layouts. *}
+        <header class="page-header">
 {include uri='design:pagelayout/header.tpl'}
+        </header>
 
-        <div id="main" class="clearfix">
+        <main id="main" class="clearfix" tabindex="-1">
 {$module_result.content}
-        </div>
+        </main>
 
+        <footer class="page-footer">
 {include uri='design:pagelayout/pre_footer.tpl'}
 {include uri='design:pagelayout/footer.tpl'}
+        </footer>
 {else}
-{include uri='design:explayouts/layout.tpl' layout=$pl_layout}
+{* A page needs one h1. When neither the layout nor the content draws one (a landing page whose layout has no
+   title block), the page's name is put at the start of the main zone as an h1 for screen readers. *}
+{set-block variable=pl_body}{include uri='design:explayouts/layout.tpl' layout=$pl_layout}{/set-block}
+{if and( $pl_node, $pl_body|contains( '<h1' )|not )}
+{def $pl_main = '<main id="main-content" class="main-content-block" tabindex="-1">'}
+{set $pl_body = $pl_body|explode( $pl_main )|implode( concat( $pl_main, '<h1 class="sr-only">', $pl_node.name|wash, '</h1>' ) )}
+{undef $pl_main}
+{/if}
+{$pl_body}
+{undef $pl_body}
 {/if}
 </div>
 

@@ -2,7 +2,7 @@
    image, ng_article, ng_news, ng_blog_post, ng_recipe: the image field (cjw_app/parts/related_multimedia/image);
    ng_video: the player; every other class draws nothing, as v2 ignores a missing template.
    Input: rmi_node, rmi_slider (true inside the swiper slider). Every image carries an alt text (its alternative
-   text, else the name of the object), so the enlarge link around it has a name too. *}
+   text, else the name of the object); the enlarge link around it says what it does ("Open larger view: <alt>"). *}
 {def $rmi_class = $rmi_node.class_identifier}
 {if array( 'image', 'ng_article', 'ng_news', 'ng_blog_post', 'ng_recipe' )|contains( $rmi_class )}
 {if and( is_set( $rmi_node.data_map.image ), $rmi_node.data_map.image.has_content )}
@@ -17,7 +17,7 @@
                 {if $rmi_slider}
                     <img class="swiper-lazy" data-src="{$rmi_uri}" alt="{$rmi_label|wash}" />
                 {else}
-                    <a href="{$rmi_image['cjw_i1920'].url|ezroot( 'no' )}" data-fancybox>
+                    <a href="{$rmi_image['cjw_i1920'].url|ezroot( 'no' )}" data-fancybox aria-label="{'Open larger view: %alt'|i18n( 'design/starter/gallery', , hash( '%alt', $rmi_label ) )|wash}">
                         <img
                                 src="{$rmi_image['cjw_i30'].url|ezroot( 'no' )}"
                                 data-src="{$rmi_uri}"

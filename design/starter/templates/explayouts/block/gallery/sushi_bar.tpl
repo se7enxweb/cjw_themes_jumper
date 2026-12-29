@@ -9,10 +9,14 @@
         <div class="sushi-swiper swiper-container"
             data-effect="slide"
             data-slides-per-view="{$sb_per_view}"
+            data-label-page="{'Go to page %number'|i18n( 'design/starter/gallery' )|wash}"
             {if first_set( $sb_p.infinite_loop, '' )|eq( '1' )}data-loop="true"{/if}
             {if first_set( $sb_p.autoplay, '' )|eq( '1' )}data-autoplay="{first_set( $sb_p.autoplay_time, '5' )|wash}"{/if}
             {if first_set( $sb_p.thumbnails_to_move, '' )|int|gt( 0 )}data-slides-per-group="{$sb_p.thumbnails_to_move|int}"{/if}
         >
+{if first_set( $sb_p.next_and_previous, '' )|eq( '1' )}
+                <div class="swiper-button-prev" role="button" tabindex="0" data-label="{'Previous items'|i18n( 'design/starter/gallery' )|wash}" aria-label="{'Previous items'|i18n( 'design/starter/gallery' )|wash}"></div>
+{/if}
             <div class="swiper-wrapper">
 {foreach $block.values.items as $sb_entry}
                     <div class="swiper-slide">
@@ -20,12 +24,11 @@
                     </div>
 {/foreach}
             </div>
+{if first_set( $sb_p.next_and_previous, '' )|eq( '1' )}
+                <div class="swiper-button-next" role="button" tabindex="0" data-label="{'Next items'|i18n( 'design/starter/gallery' )|wash}" aria-label="{'Next items'|i18n( 'design/starter/gallery' )|wash}"></div>
+{/if}
 {if first_set( $sb_p.show_pagination, '' )|eq( '1' )}
                 <div class="swiper-pagination"></div>
-{/if}
-{if first_set( $sb_p.next_and_previous, '' )|eq( '1' )}
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
 {/if}
         </div>
 {undef $sb_p $sb_per_view}

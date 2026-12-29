@@ -1,7 +1,8 @@
 {* Item view "accordion" for every class (the list view type list_accordion; from the media design, v2 has none):
-   the title opens and closes a panel with the intro and a link to the item (Bootstrap 4 collapse from app.js; the
-   panels of one block share the parent #accordion-<block id> of list_accordion.tpl). Parameters: node, view_type,
-   block. *}
+   the title opens and closes a panel with the intro and a link to the item (Bootstrap 5 collapse from app.js; the
+   panels of one block share the parent #accordion-<block id> of list_accordion.tpl). The title link covers the
+   whole title area with the arrow, so its focus outline runs around it; "Read more" names the item for screen
+   readers. Parameters: node, view_type, block. *}
 {def $ac_cls = $node.class_identifier|explode( '_' )|implode( '-' )
      $ac_vt = first_set( $view_type, 'accordion' )
      $ac_id = concat( 'collapse-', first_set( $block.id, 0 ), '-', $node.node_id )}
@@ -14,7 +15,7 @@
     <div id="{$ac_id|wash}" class="collapse" aria-labelledby="heading-{$ac_id|wash}"{if is_set( $block.id )} data-bs-parent="#accordion-{$block.id|wash}"{/if}>
         <div class="accordion-body">
             {include uri='design:content/item_parts/intro.tpl' in_node=$node}
-            <a class="read-more" href={$node.url_alias|ezurl}>{'Read more'|i18n( 'design/starter/content' )}</a>
+            <a class="read-more" href={$node.url_alias|ezurl}>{'Read more'|i18n( 'design/starter/content' )}<span class="sr-only">: {include uri='design:content/item_parts/title.tpl' it_node=$node it_fields=array( 'title', 'teaser_title', 'short_title', 'name' )}</span></a>
         </div>
     </div>
 </article>

@@ -1,6 +1,6 @@
 {* v2: templates/nglayouts/themes/app/layout/layout_1.html.twig *}
     <div class="zone-layout-layout1">
-        <main class="main-content-block">
+        <main id="main-content" class="main-content-block" tabindex="-1">
             <section class="zone zone-main">
 {if is_set( $zones.main )}{include uri='design:explayouts/zone.tpl' zone=$zones.main}{/if}
             </section>

@@ -4,6 +4,14 @@
 <context>
     <name>design/starter/pagelayout</name>
     <message>
+        <source>opens in a new window</source>
+        <translation>otvara se u novom prozoru</translation>
+    </message>
+    <message>
+        <source>Skip to content</source>
+        <translation>Preskoči na sadržaj</translation>
+    </message>
+    <message>
         <source>Open the menu containing all topics</source>
         <translation>Otvori izbornik sa svim temama</translation>
     </message>
@@ -50,6 +58,14 @@
     <message>
         <source>Change language</source>
         <translation>Promijeni jezik</translation>
+    </message>
+    <message>
+        <source>You are here</source>
+        <translation>Nalazite se ovdje</translation>
+    </message>
+    <message>
+        <source>current language</source>
+        <translation>trenutačni jezik</translation>
     </message>
 </context>
 <context>
@@ -165,10 +181,6 @@
         <translation>Pošalji obrazac</translation>
     </message>
     <message>
-        <source>Required fields</source>
-        <translation>Obavezna polja</translation>
-    </message>
-    <message>
         <source>Thank you for your feedback.</source>
         <translation>Hvala na povratnim informacijama.</translation>
     </message>
@@ -179,6 +191,14 @@
     <message>
         <source>Enter a valid value</source>
         <translation>Unesite valjanu vrijednost</translation>
+    </message>
+    <message>
+        <source>Fields marked * are required.</source>
+        <translation>Polja označena sa * su obavezna.</translation>
+    </message>
+    <message>
+        <source>Please correct the following entries:</source>
+        <translation>Molimo ispravite sljedeće unose:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -269,6 +289,18 @@
 </context>
 <context>
     <name>design/starter/search</name>
+    <message>
+        <source>Search for &quot;%searchText&quot;</source>
+        <translation>Pretraga za „%searchText”</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Vrsta:</translation>
+    </message>
+    <message>
+        <source>Last updated:</source>
+        <translation>Zadnja izmjena:</translation>
+    </message>
     <message>
         <source>Search</source>
         <translation>Pretraži</translation>
@@ -569,6 +601,100 @@
     <message>
         <source>Read more</source>
         <translation>Pročitajte više</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/gallery</name>
+    <message>
+        <source>Previous item</source>
+        <translation>Prethodna stavka</translation>
+    </message>
+    <message>
+        <source>Next item</source>
+        <translation>Sljedeća stavka</translation>
+    </message>
+    <message>
+        <source>Previous items</source>
+        <translation>Prethodne stavke</translation>
+    </message>
+    <message>
+        <source>Next items</source>
+        <translation>Sljedeće stavke</translation>
+    </message>
+    <message>
+        <source>Previous image</source>
+        <translation>Prethodna slika</translation>
+    </message>
+    <message>
+        <source>Next image</source>
+        <translation>Sljedeća slika</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name</source>
+        <translation>%current od %total: %name</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name, video</source>
+        <translation>%current od %total: %name, video</translation>
+    </message>
+    <message>
+        <source>Go to page %number</source>
+        <translation>Idi na stranicu %number</translation>
+    </message>
+    <message>
+        <source>Larger view</source>
+        <translation>Veći prikaz</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Povećaj</translation>
+    </message>
+    <message>
+        <source>Start slideshow</source>
+        <translation>Pokreni prezentaciju</translation>
+    </message>
+    <message>
+        <source>Pause slideshow</source>
+        <translation>Pauziraj prezentaciju</translation>
+    </message>
+    <message>
+        <source>Thumbnails</source>
+        <translation>Sličice</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zatvori</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/pager</name>
+    <message>
+        <source>Page %current of %total</source>
+        <translation>Stranica %current od %total</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Stranice</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Prethodna</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Sljedeća</translation>
+    </message>
+    <message>
+        <source>First page</source>
+        <translation>Prva stranica</translation>
+    </message>
+    <message>
+        <source>Last page</source>
+        <translation>Zadnja stranica</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>od %total</translation>
     </message>
 </context>
 </TS>

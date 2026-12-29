@@ -22,7 +22,7 @@
     {if $ci_slide|eq( '' )}{set $ci_slide = $ci_large}{/if}
     {if $ci_slide|ne( '' )}
 <div class="gallery-slide">
-    <a href="{$ci_large|ezroot( 'no' )}" title="{$node.name|wash}"
+    <a href="{$ci_large|ezroot( 'no' )}"
        aria-label="{'Open larger view: %alt'|i18n( 'design/starter/gallery', , hash( '%alt', $ci_alt ) )|wash}"
        data-fancybox="{first_set( $view_type, 'carousel' )|wash}{if is_set( $block.id )}-{$block.id|wash}{/if}"
        {if $ci_caption|ne( '' )}data-caption="{$ci_caption|wash}"{/if}

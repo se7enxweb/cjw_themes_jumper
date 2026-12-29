@@ -8,7 +8,7 @@
 
     <header class="article-header {$sg_cls}-{$sg_vt|wash}-body">
         <h2 class="title">
-            <a href={$node.url_alias|ezurl}>
+            <a class="card-link" href={$node.url_alias|ezurl}>
                 {include uri='design:content/item_parts/title.tpl' it_node=$node it_fields=array( 'title', 'teaser_title', 'short_title', 'name' )}
             </a>
         </h2>

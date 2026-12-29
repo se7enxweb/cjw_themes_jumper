@@ -5,7 +5,7 @@
      $lf_has_rm = and( is_set( $lf_dm.related_multimedia ), $lf_dm.related_multimedia.has_content )}
     <article class="view-type view-type-{first_set( $view_type, 'line_full_il' )|wash} ng-article vl11">
 
-            <h1 class="title"><span class="ezstring-field">{$lf_dm.title.content|wash}</span></h1>
+            <h2 class="title title-h1"><span class="ezstring-field">{$lf_dm.title.content|wash}</span></h2>
 
                 <div class="col-full-article-images">
                     {if or( and( is_set( $lf_dm.image ), $lf_dm.image.has_content ), $lf_has_rm )}

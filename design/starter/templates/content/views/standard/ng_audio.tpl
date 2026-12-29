@@ -5,7 +5,7 @@
 
     <header class="article-header">
         <h2 class="title">
-            <a href={$node.url_alias|ezurl}>
+            <a class="card-link" href={$node.url_alias|ezurl}>
                 {include uri='design:content/item_parts/title.tpl' it_node=$node}
             </a>
         </h2>

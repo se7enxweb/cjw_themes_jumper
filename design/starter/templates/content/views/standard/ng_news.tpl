@@ -11,7 +11,7 @@
     <header class="article-header">
         <h2 class="title">
             {if $sn_link}
-                <a {include uri='design:content/item_parts/relation_link_attributes.tpl' rl_node=$node}>{include uri='design:content/item_parts/title.tpl' it_node=$node}</a>
+                <a {include uri='design:content/item_parts/relation_link_attributes.tpl' rl_node=$node rl_class='card-link'}>{include uri='design:content/item_parts/title.tpl' it_node=$node}</a>
             {else}
                 {include uri='design:content/item_parts/title.tpl' it_node=$node}
             {/if}

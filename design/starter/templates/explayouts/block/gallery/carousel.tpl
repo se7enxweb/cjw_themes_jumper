@@ -1,7 +1,7 @@
 {* v2: nglayouts/themes/cjw_app/block/gallery/carousel.html.twig. A Swiper carousel (app.js; v2: slick): one image in
    the middle and a part of its neighbors. Drawn even without items, as in v2. *}
         <div class="carousel slider container-max" data-carousel
-             data-label-prev="{'Previous'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next'|i18n( 'design/starter/gallery' )|wash}">
+             data-label-prev="{'Previous image'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next image'|i18n( 'design/starter/gallery' )|wash}">
             <div class="slider-frame">
                 <div class="swiper-wrapper">{* each item is a slide: app.js puts it into one *}
 {foreach first_set( $block.values.items, array() ) as $gc_entry}

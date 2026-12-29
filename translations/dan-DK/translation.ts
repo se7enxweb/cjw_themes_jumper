@@ -4,6 +4,14 @@
 <context>
     <name>design/starter/pagelayout</name>
     <message>
+        <source>opens in a new window</source>
+        <translation>åbner i et nyt vindue</translation>
+    </message>
+    <message>
+        <source>Skip to content</source>
+        <translation>Spring til indhold</translation>
+    </message>
+    <message>
         <source>Open the menu containing all topics</source>
         <translation>Åbn menuen med alle emner</translation>
     </message>
@@ -50,6 +58,14 @@
     <message>
         <source>Change language</source>
         <translation>Skift sprog</translation>
+    </message>
+    <message>
+        <source>You are here</source>
+        <translation>Du er her</translation>
+    </message>
+    <message>
+        <source>current language</source>
+        <translation>aktuelt sprog</translation>
     </message>
 </context>
 <context>
@@ -165,10 +181,6 @@
         <translation>Send formular</translation>
     </message>
     <message>
-        <source>Required fields</source>
-        <translation>Obligatoriske felter</translation>
-    </message>
-    <message>
         <source>Thank you for your feedback.</source>
         <translation>Tak for din feedback.</translation>
     </message>
@@ -179,6 +191,14 @@
     <message>
         <source>Enter a valid value</source>
         <translation>Angiv en gyldig værdi</translation>
+    </message>
+    <message>
+        <source>Fields marked * are required.</source>
+        <translation>Felter markeret med * er obligatoriske.</translation>
+    </message>
+    <message>
+        <source>Please correct the following entries:</source>
+        <translation>Ret venligst følgende felter:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -269,6 +289,18 @@
 </context>
 <context>
     <name>design/starter/search</name>
+    <message>
+        <source>Search for &quot;%searchText&quot;</source>
+        <translation>Søgning efter &quot;%searchText&quot;</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Type:</translation>
+    </message>
+    <message>
+        <source>Last updated:</source>
+        <translation>Sidst opdateret:</translation>
+    </message>
     <message>
         <source>Search</source>
         <translation>Søg</translation>
@@ -569,6 +601,100 @@
     <message>
         <source>Read more</source>
         <translation>Læs mere</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/gallery</name>
+    <message>
+        <source>Previous item</source>
+        <translation>Forrige element</translation>
+    </message>
+    <message>
+        <source>Next item</source>
+        <translation>Næste element</translation>
+    </message>
+    <message>
+        <source>Previous items</source>
+        <translation>Forrige elementer</translation>
+    </message>
+    <message>
+        <source>Next items</source>
+        <translation>Næste elementer</translation>
+    </message>
+    <message>
+        <source>Previous image</source>
+        <translation>Forrige billede</translation>
+    </message>
+    <message>
+        <source>Next image</source>
+        <translation>Næste billede</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name</source>
+        <translation>%current af %total: %name</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name, video</source>
+        <translation>%current af %total: %name, video</translation>
+    </message>
+    <message>
+        <source>Go to page %number</source>
+        <translation>Gå til side %number</translation>
+    </message>
+    <message>
+        <source>Larger view</source>
+        <translation>Større visning</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <source>Start slideshow</source>
+        <translation>Start diasshow</translation>
+    </message>
+    <message>
+        <source>Pause slideshow</source>
+        <translation>Sæt diasshow på pause</translation>
+    </message>
+    <message>
+        <source>Thumbnails</source>
+        <translation>Miniaturer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/pager</name>
+    <message>
+        <source>Page %current of %total</source>
+        <translation>Side %current af %total</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Sider</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Forrige</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Næste</translation>
+    </message>
+    <message>
+        <source>First page</source>
+        <translation>Første side</translation>
+    </message>
+    <message>
+        <source>Last page</source>
+        <translation>Sidste side</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>af %total</translation>
     </message>
 </context>
 </TS>

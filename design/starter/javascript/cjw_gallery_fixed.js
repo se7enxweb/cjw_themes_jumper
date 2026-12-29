@@ -158,7 +158,7 @@ function getGalleryColumnCount(gallery) {
 (function () {
   function getGap(gallery) {
     const styles = window.getComputedStyle(gallery);
-    const gap = parseFloat(styles.getPropertyValue('gap'));
+    const gap = parseFloat(styles.getPropertyValue('column-gap'));
 
     return Number.isNaN(gap) ? 0 : gap;
   }
@@ -190,10 +190,6 @@ function getGalleryColumnCount(gallery) {
     return gallery.fixedWidthItems;
   }
 
-  function resetItem(item) {
-    item.style.removeProperty('height');
-  }
-
   function getImageRatio(item) {
     const img = item.querySelector('img');
 
@@ -204,99 +200,36 @@ function getGalleryColumnCount(gallery) {
     return img.naturalHeight / img.naturalWidth;
   }
 
-  function createColumn() {
-    const column = document.createElement('div');
+  function placeItems(gallery, items, columnCount, columnWidth, gap) {
+    const tops = new Array(columnCount).fill(0);
+    const lastPlaced = new Array(columnCount).fill(null);
+    const placed = items.map((item) => {
+      const height = Math.round(columnWidth * getImageRatio(item));
+      const column = tops.indexOf(Math.min(...tops));
+      const entry = { item, column, top: tops[column], height };
 
-    column.className = 'gallery-fixed-width__column';
+      tops[column] += height + gap;
+      lastPlaced[column] = entry;
 
-    return {
-      element: column,
-      plannedHeight: 0,
-      items: [],
-    };
-  }
+      return entry;
+    });
+    const bottom = Math.max(...lastPlaced.filter(Boolean).map(entry => entry.top + entry.height));
 
-  function createColumns(count) {
-    return Array.from({ length: count }, createColumn);
-  }
+    lastPlaced.forEach((entry) => {
+      if (entry && bottom - (entry.top + entry.height) > 1) {
+        entry.height = bottom - entry.top;
+      }
+    });
 
-  function getShortestColumn(columns) {
-    return columns.reduce(
-      (shortest, column) => (column.plannedHeight < shortest.plannedHeight ? column : shortest),
-      columns[0]
-    );
-  }
+    gallery.style.gridTemplateColumns = `repeat(${columnCount}, minmax(0, 1fr))`;
+    gallery.style.gridAutoRows = '1px';
+    gallery.style.rowGap = '0';
 
-  function distributeItems(items, columns, columnWidth, gap) {
-    items.forEach((item) => {
-      const ratio = getImageRatio(item);
-      const height = Math.round(columnWidth * ratio);
-      const targetColumn = getShortestColumn(columns);
-
+    placed.forEach(({ item, column, top, height }) => {
+      item.style.gridColumn = `${column + 1}`;
+      item.style.gridRow = `${top + 1} / span ${height}`;
       item.style.height = `${height}px`;
-
-      targetColumn.element.appendChild(item);
-      targetColumn.items.push(item);
-
-      targetColumn.plannedHeight += height;
-
-      if (targetColumn.items.length > 1) {
-        targetColumn.plannedHeight += gap;
-      }
     });
-  }
-
-  function balanceColumnBottoms(columns) {
-    const maxHeight = Math.max(...columns.map(column => column.plannedHeight));
-
-    columns.forEach((column) => {
-      const deficit = maxHeight - column.plannedHeight;
-
-      if (deficit <= 1 || !column.items.length) {
-        return;
-      }
-
-      const lastItem = column.items[column.items.length - 1];
-      const currentHeight = parseFloat(lastItem.style.height)
-        || lastItem.getBoundingClientRect().height;
-
-      lastItem.style.height = `${Math.round(currentHeight + deficit)}px`;
-      column.plannedHeight += deficit;
-    });
-  }
-
-  function updateColumnHeights(columns, columnWidth, gap) {
-    columns.forEach((column) => {
-      column.plannedHeight = 0;
-
-      column.items.forEach((item, idx) => {
-        const ratio = getImageRatio(item);
-        const height = Math.round(columnWidth * ratio);
-
-        item.style.height = `${height}px`;
-        column.plannedHeight += height + (idx > 0 ? gap : 0);
-      });
-    });
-
-    balanceColumnBottoms(columns);
-  }
-
-  function rebuildColumns(gallery, items, columnCount, columnWidth, gap) {
-    items.forEach(resetItem);
-
-    const columns = createColumns(columnCount);
-
-    distributeItems(items, columns, columnWidth, gap);
-    balanceColumnBottoms(columns);
-
-    gallery.replaceChildren();
-
-    columns.forEach((column) => {
-      gallery.appendChild(column.element);
-    });
-
-    gallery.fixedWidthColumns = columns;
-    gallery.fixedWidthColumnCount = columnCount;
   }
 
   function initGallery(gallery) {
@@ -316,15 +249,7 @@ function getGalleryColumnCount(gallery) {
         return;
       }
 
-      // Spaltenanzahl unverändert (z.B. reiner Breiten-Resize ohne Breakpoint-Wechsel):
-      // Zuordnung der Items zu Spalten bleibt erhalten, nur Höhen neu berechnen —
-      // spart das teure Neuaufbauen des kompletten Spalten-DOM bei jedem Resize.
-      if (gallery.fixedWidthColumns && gallery.fixedWidthColumnCount === columnCount) {
-        updateColumnHeights(gallery.fixedWidthColumns, columnWidth, gap);
-        return;
-      }
-
-      rebuildColumns(gallery, items, columnCount, columnWidth, gap);
+      placeItems(gallery, items, columnCount, columnWidth, gap);
     });
   }
 

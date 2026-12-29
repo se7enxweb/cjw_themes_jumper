@@ -9,3 +9,4 @@ import './js/libraries';
 import './js/page';
 import './js/sliders';
 import './js/lightbox';
+import './js/slider-a11y';

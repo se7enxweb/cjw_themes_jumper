@@ -9,7 +9,7 @@
    settings. *}
 {def $gs_settings = $block.parameters|explayouts_slider_settings( 2, 2 )}
         <div class="slider{if $gs_settings.dots} has-dots{/if}" data-slider='{$gs_settings.json}'
-             data-label-prev="{'Previous'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next'|i18n( 'design/starter/gallery' )|wash}">
+             data-label-prev="{'Previous image'|i18n( 'design/starter/gallery' )|wash}" data-label-next="{'Next image'|i18n( 'design/starter/gallery' )|wash}">
             <div class="slider-frame">
                 <div class="swiper-wrapper">{* each item is a slide: app.js puts it into one *}
 {foreach first_set( $block.values.items, array() ) as $gs_entry}

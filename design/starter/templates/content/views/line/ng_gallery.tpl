@@ -7,7 +7,7 @@
     {/if}
     <div class="article-content">
         <header class="article-header">
-            <h2 class="title"><a href={$node.url_alias|ezurl}>{include uri='design:content/item_parts/title.tpl' it_node=$node}</a></h2>
+            <h2 class="title"><a class="card-link" href={$node.url_alias|ezurl}>{include uri='design:content/item_parts/title.tpl' it_node=$node}</a></h2>
             <div class="info">
                 {include uri='design:content/item_parts/info.tpl' if_node=$node if_no_authors=true()}
             </div>

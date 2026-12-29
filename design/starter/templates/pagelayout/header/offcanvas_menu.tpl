@@ -31,10 +31,10 @@
         </a>
 
         <div class="navbar-toggler">
-            <a href="#" data-toggle="offcanvas" title="{'Close the navigation'|i18n( 'design/starter/pagelayout' )|wash}">
+            <a href="#" data-toggle="offcanvas" role="button" aria-controls="offcanvas-menu" title="{'Close the navigation'|i18n( 'design/starter/pagelayout' )|wash}">
                 {'close'|i18n( 'design/starter/pagelayout' )|wash}&nbsp;
 
-                                <img src={'icons/close.png'|ezimage} alt="x" />
+                                <img src={'icons/close.png'|ezimage} alt="" />
             </a>
         </div>
     </div>

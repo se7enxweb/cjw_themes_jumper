@@ -1,6 +1,8 @@
 {* The footer (v2: themes/cjw_app/page_footer.html.twig): the footer logo and the footer menu. The menu is the
    additional_menu of the site info object; without one, the bottom list of the offcanvas menu (the children of
-   the root from [Menu] BreakPriority on), which is what v2's additional menu holds. *}
+   the root from [Menu] BreakPriority on), which is what v2's additional menu holds. It is a div.site-bottom inside
+   the page's footer element (footer.page-footer of the page layout and the layouts), which holds the pre-footer as
+   well; it has the look of v2's footer element. *}
 {def $ft_info = fetch( 'content', 'node', hash( 'remote_id', ezini( 'SiteInfo', 'NodeRemoteID', 'cjw_jumper.ini' ) ) )
      $ft_items = array()}
 {if and( $ft_info, is_set( $ft_info.data_map.additional_menu ), $ft_info.data_map.additional_menu.has_content )}
@@ -15,7 +17,7 @@
                                                    'attribute_filter', array( 'and', array( 'priority', '>=', ezini( 'Menu', 'BreakPriority', 'cjw_jumper.ini' ) ),
                                                                                      array( 'priority', '<=', ezini( 'Menu', 'MaxPriority', 'cjw_jumper.ini' ) ) ) ) )}
 {/if}
-<footer>
+<div class="site-bottom">
     <div class="container">
         <div class="row">
             <div class="col-6">
@@ -37,5 +39,5 @@
                             </div>
         </div>
     </div>
-</footer>
+</div>
 {undef $ft_info $ft_items}

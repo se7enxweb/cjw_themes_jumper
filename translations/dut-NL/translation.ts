@@ -4,6 +4,14 @@
 <context>
     <name>design/starter/pagelayout</name>
     <message>
+        <source>opens in a new window</source>
+        <translation>opent in een nieuw venster</translation>
+    </message>
+    <message>
+        <source>Skip to content</source>
+        <translation>Naar de inhoud springen</translation>
+    </message>
+    <message>
         <source>Open the menu containing all topics</source>
         <translation>Menu met alle onderwerpen openen</translation>
     </message>
@@ -50,6 +58,14 @@
     <message>
         <source>Change language</source>
         <translation>Taal wijzigen</translation>
+    </message>
+    <message>
+        <source>You are here</source>
+        <translation>U bent hier</translation>
+    </message>
+    <message>
+        <source>current language</source>
+        <translation>huidige taal</translation>
     </message>
 </context>
 <context>
@@ -165,10 +181,6 @@
         <translation>Formulier verzenden</translation>
     </message>
     <message>
-        <source>Required fields</source>
-        <translation>Verplichte velden</translation>
-    </message>
-    <message>
         <source>Thank you for your feedback.</source>
         <translation>Bedankt voor je feedback.</translation>
     </message>
@@ -179,6 +191,14 @@
     <message>
         <source>Enter a valid value</source>
         <translation>Vul een geldige waarde in</translation>
+    </message>
+    <message>
+        <source>Fields marked * are required.</source>
+        <translation>Velden met een * zijn verplicht.</translation>
+    </message>
+    <message>
+        <source>Please correct the following entries:</source>
+        <translation>Corrigeer de volgende invoer:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -269,6 +289,18 @@
 </context>
 <context>
     <name>design/starter/search</name>
+    <message>
+        <source>Search for &quot;%searchText&quot;</source>
+        <translation>Zoeken naar &quot;%searchText&quot;</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Type:</translation>
+    </message>
+    <message>
+        <source>Last updated:</source>
+        <translation>Laatst bijgewerkt:</translation>
+    </message>
     <message>
         <source>Search</source>
         <translation>Zoeken</translation>
@@ -569,6 +601,100 @@
     <message>
         <source>Read more</source>
         <translation>Lees meer</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/gallery</name>
+    <message>
+        <source>Previous item</source>
+        <translation>Vorig item</translation>
+    </message>
+    <message>
+        <source>Next item</source>
+        <translation>Volgend item</translation>
+    </message>
+    <message>
+        <source>Previous items</source>
+        <translation>Vorige items</translation>
+    </message>
+    <message>
+        <source>Next items</source>
+        <translation>Volgende items</translation>
+    </message>
+    <message>
+        <source>Previous image</source>
+        <translation>Vorige afbeelding</translation>
+    </message>
+    <message>
+        <source>Next image</source>
+        <translation>Volgende afbeelding</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name</source>
+        <translation>%current van %total: %name</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name, video</source>
+        <translation>%current van %total: %name, video</translation>
+    </message>
+    <message>
+        <source>Go to page %number</source>
+        <translation>Ga naar pagina %number</translation>
+    </message>
+    <message>
+        <source>Larger view</source>
+        <translation>Grotere weergave</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zoomen</translation>
+    </message>
+    <message>
+        <source>Start slideshow</source>
+        <translation>Diavoorstelling starten</translation>
+    </message>
+    <message>
+        <source>Pause slideshow</source>
+        <translation>Diavoorstelling pauzeren</translation>
+    </message>
+    <message>
+        <source>Thumbnails</source>
+        <translation>Miniaturen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/pager</name>
+    <message>
+        <source>Page %current of %total</source>
+        <translation>Pagina %current van %total</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Pagina's</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Vorige</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Volgende</translation>
+    </message>
+    <message>
+        <source>First page</source>
+        <translation>Eerste pagina</translation>
+    </message>
+    <message>
+        <source>Last page</source>
+        <translation>Laatste pagina</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>van %total</translation>
     </message>
 </context>
 </TS>

@@ -9,7 +9,8 @@
    - Vimeo, Dailymotion: click to load (content/parts/video_click_player.tpl): the poster or a local thumbnail
      with a play button; the service's player is put in on click, nothing loads from it before;
    - an uploaded file: the browser's own player (v2 used JW Player, which is not carried).
-   The date is drawn as v2's Twig date filter does ('j M Y', English month names in both languages).
+   The date is drawn as 'j M Y' like v2's Twig date filter, with the month abbreviation in the language of the site
+   (v2 printed it in English).
    part = 'content' (the whole view) or 'content_body'.
    Input: node, part *}
 {def $nv_part = first_set( $part, 'content' )}
@@ -17,8 +18,7 @@
 {def $nv_map = $node.data_map
      $nv_id = cond( and( is_set( $nv_map.video_identifier ), $nv_map.video_identifier.has_content ), $nv_map.video_identifier.content|trim, '' )
      $nv_type = 'youtube'
-     $nv_autoplay = and( is_set( $nv_map.autoplay ), $nv_map.autoplay.data_int|eq( 1 ) )
-     $nv_months = array( 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' )}
+     $nv_autoplay = and( is_set( $nv_map.autoplay ), $nv_map.autoplay.data_int|eq( 1 ) )}
 {if is_set( $nv_map.video_type )}
     {if $nv_map.video_type.data_text|trim|ne( '' )}
         {set $nv_type = $nv_map.video_type.data_text|downcase}
@@ -54,7 +54,7 @@
             <h1 class="title"><span class="ezstring-field">{$nv_map.title.content|wash}</span></h1>
             {if $node.object.published}
                 <p class="info">
-                    <time>{$node.object.published|datetime( 'custom', '%j' )} {$nv_months[$node.object.published|datetime( 'custom', '%n' )|dec]} {$node.object.published|datetime( 'custom', '%Y' )}</time>
+                    <time>{$node.object.published|datetime( 'custom', '%j' )} {$node.object.published|datetime( 'custom', '%M' )} {$node.object.published|datetime( 'custom', '%Y' )}</time>
                 </p>
             {/if}
         </header>
@@ -71,6 +71,6 @@
             </div>
         {/if}
     </div>
-{undef $nv_map $nv_id $nv_type $nv_autoplay $nv_months}
+{undef $nv_map $nv_id $nv_type $nv_autoplay}
 {/if}
 {undef $nv_part}

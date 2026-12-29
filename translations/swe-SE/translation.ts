@@ -4,6 +4,14 @@
 <context>
     <name>design/starter/pagelayout</name>
     <message>
+        <source>opens in a new window</source>
+        <translation>öppnas i ett nytt fönster</translation>
+    </message>
+    <message>
+        <source>Skip to content</source>
+        <translation>Hoppa till innehållet</translation>
+    </message>
+    <message>
         <source>Open the menu containing all topics</source>
         <translation>Öppna menyn med alla ämnen</translation>
     </message>
@@ -50,6 +58,14 @@
     <message>
         <source>Change language</source>
         <translation>Byt språk</translation>
+    </message>
+    <message>
+        <source>You are here</source>
+        <translation>Du är här</translation>
+    </message>
+    <message>
+        <source>current language</source>
+        <translation>aktuellt språk</translation>
     </message>
 </context>
 <context>
@@ -165,10 +181,6 @@
         <translation>Skicka formulär</translation>
     </message>
     <message>
-        <source>Required fields</source>
-        <translation>Obligatoriska fält</translation>
-    </message>
-    <message>
         <source>Thank you for your feedback.</source>
         <translation>Tack för din feedback.</translation>
     </message>
@@ -179,6 +191,14 @@
     <message>
         <source>Enter a valid value</source>
         <translation>Ange ett giltigt värde</translation>
+    </message>
+    <message>
+        <source>Fields marked * are required.</source>
+        <translation>Fält markerade med * är obligatoriska.</translation>
+    </message>
+    <message>
+        <source>Please correct the following entries:</source>
+        <translation>Rätta följande fält:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -269,6 +289,18 @@
 </context>
 <context>
     <name>design/starter/search</name>
+    <message>
+        <source>Search for &quot;%searchText&quot;</source>
+        <translation>Sökning efter &quot;%searchText&quot;</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Typ:</translation>
+    </message>
+    <message>
+        <source>Last updated:</source>
+        <translation>Senast uppdaterad:</translation>
+    </message>
     <message>
         <source>Search</source>
         <translation>Sök</translation>
@@ -569,6 +601,100 @@
     <message>
         <source>Read more</source>
         <translation>Läs mer</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/gallery</name>
+    <message>
+        <source>Previous item</source>
+        <translation>Föregående objekt</translation>
+    </message>
+    <message>
+        <source>Next item</source>
+        <translation>Nästa objekt</translation>
+    </message>
+    <message>
+        <source>Previous items</source>
+        <translation>Föregående objekt</translation>
+    </message>
+    <message>
+        <source>Next items</source>
+        <translation>Nästa objekt</translation>
+    </message>
+    <message>
+        <source>Previous image</source>
+        <translation>Föregående bild</translation>
+    </message>
+    <message>
+        <source>Next image</source>
+        <translation>Nästa bild</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name</source>
+        <translation>%current av %total: %name</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name, video</source>
+        <translation>%current av %total: %name, video</translation>
+    </message>
+    <message>
+        <source>Go to page %number</source>
+        <translation>Gå till sida %number</translation>
+    </message>
+    <message>
+        <source>Larger view</source>
+        <translation>Större vy</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Zooma</translation>
+    </message>
+    <message>
+        <source>Start slideshow</source>
+        <translation>Starta bildspel</translation>
+    </message>
+    <message>
+        <source>Pause slideshow</source>
+        <translation>Pausa bildspel</translation>
+    </message>
+    <message>
+        <source>Thumbnails</source>
+        <translation>Miniatyrer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/pager</name>
+    <message>
+        <source>Page %current of %total</source>
+        <translation>Sida %current av %total</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Sidor</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Föregående</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Nästa</translation>
+    </message>
+    <message>
+        <source>First page</source>
+        <translation>Första sidan</translation>
+    </message>
+    <message>
+        <source>Last page</source>
+        <translation>Sista sidan</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>av %total</translation>
     </message>
 </context>
 </TS>

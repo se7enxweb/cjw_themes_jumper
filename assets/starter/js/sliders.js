@@ -12,7 +12,8 @@
  * (explayouts_slider_settings): slidesToShow, arrows, dots, infinite, fade, autoplay, autoplaySpeed, speed and
  * responsive (settings up to a window width). They are translated to Swiper's here, with slick's defaults for what
  * is not given, so the sliders behave as they did with slick. The buttons and the dots are added to the slider by
- * the script, with the classes the theme styles (.slider-prev, .slider-next, .slider-dots).
+ * the script, with the classes the theme styles (.slider-prev, .slider-next, .slider-dots): the previous button before
+ * the slides, the next button after them, so the Tab key meets them in the order they are seen.
  *
  * Swiper is the one the page has as window.Swiper (js/libraries.js), which nglayouts-standard.js uses as well. The
  * frame is not a .swiper-container: nglayouts-standard.css sizes every element in the slides of those (for its
@@ -42,7 +43,12 @@ function addButton(slider, direction, text) {
     element.className = 'slider-' + direction;
     element.setAttribute('aria-label', text);
     element.textContent = text;
-    slider.appendChild(element);
+    const frame = slider.querySelector(':scope > .slider-frame');
+    if (direction === 'prev' && frame) {
+        slider.insertBefore(element, frame);
+    } else {
+        slider.appendChild(element);
+    }
     return element;
 }
 
@@ -56,7 +62,7 @@ function navigation(slider) {
 
 // slick pauses the autoplay while the pointer is over the slider
 function pauseOnHover(slider, swiper) {
-    if (!swiper.params.autoplay || !swiper.params.autoplay.delay) {
+    if (!swiper.params.autoplay || !swiper.params.autoplay.enabled) {
         return;
     }
     slider.addEventListener('mouseenter', () => swiper.autoplay.stop());

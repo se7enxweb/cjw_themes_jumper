@@ -6,11 +6,16 @@
    Spam protection (plan D-F4 A): the form token of ezformtoken, added to every POST form by its output
    filter, and a honeypot field (a website address no person sees or fills in); a submission that fills it
    in is dropped before the collector runs (cjwJumperFormHoneypot, site.ini [Event]).
+   A form with a required field says what the * means. After a failed submission a summary above the form lists
+   the fields to correct, each linked to its field; it takes the focus (cjw_jumper_page.js). The browser does not
+   check the fields itself (novalidate), so every failed submission ends in this summary; the required fields keep
+   their required attribute, which screen readers announce.
    Input: fm_node (the node), fm_style ('cjw' or 'ng'), fm_control (the class of the inputs) *}
 {def $fm_object = $fm_node.object
      $fm_name = concat( $fm_node.class_identifier, '_', $fm_node.contentobject_id )
      $fm_errors = hash()
-     $fm_collected = false()}
+     $fm_collected = false()
+     $fm_required = false()}
 {* After a failed submission the collector shows the page again with $validation and $collection_attributes *}
 {if and( is_set( $validation ), is_set( $validation.processed ), $validation.processed, is_set( $validation.attributes ) )}
     {foreach $validation.attributes as $fm_invalid}
@@ -18,7 +23,21 @@
     {/foreach}
 {/if}
 {if and( is_set( $collection_attributes ), is_array( $collection_attributes ) )}{set $fm_collected = $collection_attributes}{/if}
-<form name="{$fm_name}" method="post" action={'/content/action'|ezurl}>
+{foreach $fm_object.contentobject_attributes as $fm_attr}{if and( $fm_attr.contentclass_attribute.is_information_collector, $fm_attr.contentclass_attribute.is_required )}{set $fm_required = true()}{/if}{/foreach}
+{if $fm_errors|count|gt( 0 )}
+                <div class="form-error-summary" tabindex="-1">
+                    <p>{'Please correct the following entries:'|i18n( 'design/starter/form' )}</p>
+                    <ul>
+{foreach $fm_object.contentobject_attributes as $fm_attr}{if is_set( $fm_errors[concat( 'a', $fm_attr.id )] )}
+                        <li><a href="#{$fm_name}_{$fm_attr.contentclass_attribute.identifier}">{$fm_attr.contentclass_attribute.name|wash}: {$fm_errors[concat( 'a', $fm_attr.id )]|wash}</a></li>
+{/if}{/foreach}
+                    </ul>
+                </div>
+{/if}
+{if $fm_required}
+                <p class="form-required-hint">{'Fields marked * are required.'|i18n( 'design/starter/form' )}</p>
+{/if}
+<form name="{$fm_name}" method="post" action={'/content/action'|ezurl} novalidate>
 {if $fm_style|eq( 'ng' )}
                     <fieldset>
 {foreach $fm_object.contentobject_attributes as $fm_attr}{if $fm_attr.contentclass_attribute.is_information_collector}
@@ -37,4 +56,4 @@
                     <input type="hidden" name="ContentObjectID" value="{$fm_node.contentobject_id}" />
                     <input type="hidden" name="ViewMode" value="full" />
                 </form>
-{undef $fm_object $fm_name $fm_errors $fm_collected}
+{undef $fm_object $fm_name $fm_errors $fm_collected $fm_required}

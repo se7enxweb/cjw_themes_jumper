@@ -4,6 +4,14 @@
 <context>
     <name>design/starter/pagelayout</name>
     <message>
+        <source>opens in a new window</source>
+        <translation>abre em uma nova janela</translation>
+    </message>
+    <message>
+        <source>Skip to content</source>
+        <translation>Pular para o conteúdo</translation>
+    </message>
+    <message>
         <source>Open the menu containing all topics</source>
         <translation>Abrir o menu com todos os tópicos</translation>
     </message>
@@ -50,6 +58,14 @@
     <message>
         <source>Change language</source>
         <translation>Mudar idioma</translation>
+    </message>
+    <message>
+        <source>You are here</source>
+        <translation>Você está aqui</translation>
+    </message>
+    <message>
+        <source>current language</source>
+        <translation>idioma atual</translation>
     </message>
 </context>
 <context>
@@ -165,10 +181,6 @@
         <translation>Enviar o formulário</translation>
     </message>
     <message>
-        <source>Required fields</source>
-        <translation>Campos obrigatórios</translation>
-    </message>
-    <message>
         <source>Thank you for your feedback.</source>
         <translation>Obrigado pelo seu feedback.</translation>
     </message>
@@ -179,6 +191,14 @@
     <message>
         <source>Enter a valid value</source>
         <translation>Informe um valor válido</translation>
+    </message>
+    <message>
+        <source>Fields marked * are required.</source>
+        <translation>Os campos marcados com * são obrigatórios.</translation>
+    </message>
+    <message>
+        <source>Please correct the following entries:</source>
+        <translation>Corrija os seguintes campos:</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -269,6 +289,18 @@
 </context>
 <context>
     <name>design/starter/search</name>
+    <message>
+        <source>Search for &quot;%searchText&quot;</source>
+        <translation>Pesquisa por &quot;%searchText&quot;</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Tipo:</translation>
+    </message>
+    <message>
+        <source>Last updated:</source>
+        <translation>Última atualização:</translation>
+    </message>
     <message>
         <source>Search</source>
         <translation>Pesquisar</translation>
@@ -569,6 +601,100 @@
     <message>
         <source>Read more</source>
         <translation>Leia mais</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/gallery</name>
+    <message>
+        <source>Previous item</source>
+        <translation>Item anterior</translation>
+    </message>
+    <message>
+        <source>Next item</source>
+        <translation>Próximo item</translation>
+    </message>
+    <message>
+        <source>Previous items</source>
+        <translation>Itens anteriores</translation>
+    </message>
+    <message>
+        <source>Next items</source>
+        <translation>Próximos itens</translation>
+    </message>
+    <message>
+        <source>Previous image</source>
+        <translation>Imagem anterior</translation>
+    </message>
+    <message>
+        <source>Next image</source>
+        <translation>Próxima imagem</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name</source>
+        <translation>%current de %total: %name</translation>
+    </message>
+    <message>
+        <source>%current of %total: %name, video</source>
+        <translation>%current de %total: %name, vídeo</translation>
+    </message>
+    <message>
+        <source>Go to page %number</source>
+        <translation>Ir para a página %number</translation>
+    </message>
+    <message>
+        <source>Larger view</source>
+        <translation>Visualização ampliada</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>Ampliar</translation>
+    </message>
+    <message>
+        <source>Start slideshow</source>
+        <translation>Iniciar apresentação</translation>
+    </message>
+    <message>
+        <source>Pause slideshow</source>
+        <translation>Pausar apresentação</translation>
+    </message>
+    <message>
+        <source>Thumbnails</source>
+        <translation>Miniaturas</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>design/starter/pager</name>
+    <message>
+        <source>Page %current of %total</source>
+        <translation>Página %current de %total</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Páginas</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Anterior</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Próxima</translation>
+    </message>
+    <message>
+        <source>First page</source>
+        <translation>Primeira página</translation>
+    </message>
+    <message>
+        <source>Last page</source>
+        <translation>Última página</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>de %total</translation>
     </message>
 </context>
 </TS>
