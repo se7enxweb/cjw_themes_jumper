@@ -512,9 +512,13 @@ h2.title-h1 small { display: block; margin-top: .5rem; font-size: 1.125rem; }
 
 /* The banner: title and short description on a dark blue plate, so they keep their contrast on any image; the
    title is a heading like in the other teaser views */
-.banner .article-content { left: 50%; width: auto; max-width: calc(100% - 2rem); padding: .75rem 1.5rem; border-radius: 4px; background-color: rgba(6, 40, 69, .85); transform: translateX(-50%); }
+.banner .article-content { left: 50%; width: max-content; max-width: calc(100% - 2rem); padding: .75rem 1.5rem; border-radius: 4px; background-color: rgba(6, 40, 69, .85); transform: translateX(-50%); }
 .banner .article-content .article-header .title { margin: 0; color: #fff; font-weight: 400; line-height: 1.2; }
 .banner .article-content .short p { margin-bottom: 0; }
+/* In a narrow column the plate is as wide as the banner allows and sits in its middle, so a longer description stays
+   inside the image and does not cover the item below */
+.banner { container-type: inline-size; }
+@container (max-width: 400px) { .banner .article-content { top: 50%; transform: translate(-50%, -50%); } }
 
 /* The chess teaser as a card: the title link in the colour of the title */
 .view-type-teaser_bg_matrix.chess .card-link, .view-type-teaser_bg_white.chess .card-link { color: inherit; }
