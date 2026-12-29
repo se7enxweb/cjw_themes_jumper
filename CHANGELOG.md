@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.25 (2026-12-29)
+
+- Updated: The starter design meets WCAG 2.2 AA. The pages have a skip link, header, main and footer landmarks and exactly one h1; menu, sliders, galleries, lightbox and toggle blocks can be used by keyboard and name their controls for screen readers, in all eleven languages; text and focus outlines have enough contrast on any image (pull request #31).
+- Added: The base navigation has a search box and a language selector that lists all languages. The menu, the logo and both buttons have tooltips.
+- Updated: A teaser is one card with one link: a click anywhere on it opens the item. The image and "Read more" are no longer links of their own; other links in the text keep working.
+- Updated: Feedback forms list the fields to correct above the form, each linked to its field, and say what the * means. The browser no longer checks the fields itself, the server does.
+- Updated: The search page names the search and the page in its title. Dates in the search, in videos and in events, the pager and "Last updated" are in the language of the site.
+- Updated: The full view of a gallery shows its title, and galleries appear in the breadcrumb.
+- Updated: The title block uses the heading of the block's level (h2 by default) when no tag is chosen; before it was h1.
+- Fixed: The gallery with fixed widths keeps its images in the order of the list, so Tab follows the order they are seen in.
+- Fixed: The banner's plate stays inside its image in a narrow column (pull request #32).
+
+If your site overrides templates of the starter design, compare them: the layouts now draw header.page-header and footer.page-footer around their zones, and the site header and footer are div elements inside them.
+
 ## 0.1.24 (2026-12-26)
 
 - Added: The starter design's app.css and app.js are built from SCSS and ES module sources in assets/starter/ with Webpack Encore (npm ci && npm run build) instead of being a patched build of the v2 site; the built files stay committed. Bootstrap 5.3 replaces Bootstrap 4, set back to v2's Bootstrap 4 look by a variables file, the Bootstrap 4 grid and a small compatibility layer for the Bootstrap 4 classes and data attributes of the templates (issue #23, step 1).
